@@ -1,0 +1,26 @@
+{
+  "name": "walsa-website",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:api": "tsx watch apps/api/src/index.ts",
+    "dev:web": "npm -w apps/web run dev",
+    "dev:admin": "npm -w apps/admin run dev",
+    "build:web": "npm -w apps/web run build",
+    "build:admin": "npm -w apps/admin run build",
+    "build": "npm run build:web && npm run build:admin && node scripts/build-site.mjs",
+    "start": "cross-env NODE_ENV=production tsx apps/api/src/index.ts",
+    "serve": "tsx apps/api/src/index.ts",
+    "typecheck": "tsc -p packages/shared --noEmit && tsc -p apps/api --noEmit && tsc -p apps/web --noEmit && tsc -p apps/admin --noEmit"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3",
+    "cross-env": "^7.0.3"
+  }
+}
