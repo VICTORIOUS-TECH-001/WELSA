@@ -1,5 +1,5 @@
 // Schema that drives the Admin Studio editors. Every word and image on the
-// public website maps to a field here — the admin renders editors from these
+// public website maps to a field here, the admin renders editors from these
 // definitions, so everything stays in sync automatically.
 
 import { PAGES } from './pages.js'
@@ -79,7 +79,7 @@ export const PAGE_DEFS: PageDef[] = [
       {
         key: 'hero',
         label: 'Hero banner',
-        description: 'The first thing visitors see — headline, intro and rotating photos.',
+        description: 'The first thing visitors see, headline, intro and rotating photos.',
         fields: [
           { key: 'titleTop', label: 'Small line above title', type: 'text' },
           { key: 'title', label: 'Main title', type: 'text' },

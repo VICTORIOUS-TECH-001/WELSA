@@ -1,4 +1,4 @@
-// Content repository — draft/published document handling and publishing.
+// Content repository, draft/published document handling and publishing.
 
 import type { KVStore } from './db.js'
 import { buildSeedDraft } from '@walsa/shared'

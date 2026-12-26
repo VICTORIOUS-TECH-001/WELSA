@@ -1,4 +1,4 @@
-// Form submissions — the public site posts membership / contact / subscribe
+// Form submissions, the public site posts membership / contact / subscribe
 // enquiries here; admins read and manage them in the Studio.
 
 import { Router } from 'express'
@@ -75,7 +75,7 @@ export function submissionsRouter(ctx: SubmissionCtx): Router {
       createdAt: new Date().toISOString()
     }
     await repo.put(submission)
-    res.status(201).json({ ok: true, id: submission.id, message: 'Thank you — your submission has been received.' })
+    res.status(201).json({ ok: true, id: submission.id, message: 'Thanks, we have your message.' })
   })
 
   // ── Admin listing ─────────────────────────────────────────────────────────

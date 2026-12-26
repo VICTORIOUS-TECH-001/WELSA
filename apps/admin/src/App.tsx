@@ -1,4 +1,4 @@
-// Admin Studio shell — sign-in gate, navigation, autosave, Publish, and the
+// Admin Studio shell, sign-in gate, navigation, autosave, Publish, and the
 // side-by-side live preview of the real website.
 
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
@@ -181,7 +181,7 @@ function Studio({ user, onLogout }: { user: User; onLogout: () => void }) {
       const res = await publishSite()
       setPublishedVersion(res.version)
       reloadPreview()
-      notify(`Published — version ${res.version} is now live for every visitor.`)
+      notify(`Published. Version ${res.version} is now live for every visitor.`)
     } catch (err) {
       notify(err instanceof Error ? err.message : 'Publishing failed.', 'error')
     } finally {
@@ -406,7 +406,7 @@ function Topbar({
   onTogglePreview: () => void
 }) {
   const label =
-    saveState === 'saving' ? 'Saving draft…' : saveState === 'dirty' ? 'Unsaved changes' : saveState === 'error' ? 'Save failed — retrying on next edit' : 'All changes saved as draft'
+    saveState === 'saving' ? 'Saving draft…' : saveState === 'dirty' ? 'Unsaved changes' : saveState === 'error' ? 'Save failed. We will try again on your next edit' : 'All changes saved as draft'
   const tone = saveState === 'error' ? 'text-red-600' : saveState === 'dirty' ? 'text-gold-700' : 'text-navy-900/55'
   return (
     <header className="flex h-16 shrink-0 items-center justify-between gap-4 border-b border-navy-900/10 bg-white px-6">

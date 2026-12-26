@@ -1,4 +1,4 @@
-// Authentication — JWT tokens, bcrypt password hashing, seeded admin accounts.
+// Authentication. JWT tokens, bcrypt password hashing, seeded admin accounts.
 
 import fs from 'node:fs'
 import path from 'node:path'
@@ -42,6 +42,18 @@ export function signToken(user: AuthUser, dataDir: string): string {
   return jwt.sign({ sub: user.id, email: user.email, role: user.role, name: user.name }, getSecret(dataDir), {
     expiresIn: '30d'
   })
+}
+
+export interface TokenPayload {
+  sub: string
+  email: string
+  role: string
+  name: string
+}
+
+/** Sign a token for any account kind (admin/editor users or public members). */
+export function signPayload(payload: TokenPayload, dataDir: string): string {
+  return jwt.sign(payload, getSecret(dataDir), { expiresIn: '30d' })
 }
 
 export function verifyToken(token: string, dataDir: string): { sub: string; email: string; role: string; name: string } | null {
@@ -112,6 +124,25 @@ export function requireAdmin(dataDir: string) {
       next()
     })
   }
+}
+
+/** Allows only signed-in public members (role "member"). */
+export function requireMember(dataDir: string) {
+  const auth = requireAuth(dataDir)
+  return (req: Request, res: Response, next: NextFunction) => {
+    auth(req, res, () => {
+      if (req.auth?.role !== 'member') {
+        res.status(403).json({ error: 'Please log in to your WALSA account.' })
+        return
+      }
+      next()
+    })
+  }
+}
+
+/** Allows admins and editors only (draft content, Admin Studio). */
+export function isStaff(role: string | undefined): boolean {
+  return role === 'admin' || role === 'editor'
 }
 
 export function safeUser(u: AuthUser): User {

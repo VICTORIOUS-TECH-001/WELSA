@@ -38,11 +38,11 @@ export function HomePage() {
       <section className="bg-ivory py-20 md:py-28">
         <div className="container-x grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr]">
           <Reveal className="relative mx-auto w-full max-w-md">
-            <div className="absolute -left-4 -top-4 h-full w-full rounded-3xl bg-gold-200" />
+            <div className="absolute -left-4 -top-4 h-full w-full rounded-3xl bg-navy-50" />
             <Photo src={welcome.photo || chair?.photo || ''} alt={welcome.name} className="relative h-[460px] w-full rounded-3xl shadow-soft" />
             <div className="absolute -bottom-6 right-4 rounded-2xl bg-navy-900 px-5 py-4 text-white shadow-soft">
               <p className="font-display text-lg font-bold">{welcome.name}</p>
-              <p className="text-xs uppercase tracking-wider text-gold-300">{welcome.role}</p>
+              <p className="text-xs uppercase tracking-wider text-navy-600">{welcome.role}</p>
             </div>
           </Reveal>
           <Reveal delay={120}>
@@ -51,7 +51,7 @@ export function HomePage() {
             <div className="mt-6">
               <Paragraphs items={welcome.paragraphs} />
             </div>
-            <div className="mt-8 border-l-4 border-gold-500 pl-5">
+            <div className="mt-8 border-l-4 border-navy-200 pl-5">
               <p className="font-display text-lg font-bold text-navy-950">{welcome.name}</p>
               <p className="text-sm text-navy-900/70">{welcome.role}</p>
               <p className="text-sm text-navy-900/70">{welcome.org}</p>
@@ -81,12 +81,12 @@ export function HomePage() {
                   <article className="card card-hover flex h-full flex-col overflow-hidden">
                     <Photo src={p.image} alt={p.title} className="h-52 w-full" />
                     <div className="flex flex-1 flex-col p-6">
-                      <p className="text-xs font-semibold uppercase tracking-wider text-gold-700">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-navy-600">
                         {p.category} · {formatDate(p.date)}
                       </p>
                       <h3 className="mt-2 font-display text-xl font-bold text-navy-950">{p.title}</h3>
                       <p className="mt-3 flex-1 text-sm leading-relaxed text-navy-900/70">{p.excerpt}</p>
-                      <Link to={pathForPage('news')} className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-navy-800 hover:text-gold-700">
+                      <Link to={pathForPage('news')} className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-navy-800 hover:text-navy-600">
                         Read more <Icon name="arrow-right" size={14} />
                       </Link>
                     </div>
@@ -99,19 +99,19 @@ export function HomePage() {
       </section>
 
       {/* Our work */}
-      <section className="bg-navy-950 py-20 text-white md:py-28">
+      <section className="bg-navy-50 py-20 text-navy-950 md:py-28">
         <div className="container-x">
           <SectionHeading eyebrow={workPreview.badge} title={workPreview.heading} intro={workPreview.intro} />
           <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {workAreas.map((item, i) => (
               <Reveal key={item.title} delay={i * 80}>
-                <div className="group h-full rounded-2xl border border-white/10 bg-white/[0.03] p-7 transition hover:border-gold-400/60 hover:bg-white/[0.06]">
+                <div className="group h-full rounded-2xl border border-navy-100 bg-navy-50 p-7 transition hover:border-navy-200 hover:bg-navy-50">
                   <div className="flex items-center justify-between">
-                    <span className="font-display text-4xl font-bold text-gold-400/70">{String(i + 1).padStart(2, '0')}</span>
-                    <Icon name={WORK_ICONS[i % WORK_ICONS.length]} size={26} className="text-gold-300" />
+                    <span className="font-display text-4xl font-bold text-navy-900/60">{String(i + 1).padStart(2, '0')}</span>
+                    <Icon name={WORK_ICONS[i % WORK_ICONS.length]} size={26} className="text-navy-600" />
                   </div>
                   <h3 className="mt-6 font-display text-xl font-bold">{item.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-navy-100/75">{item.text}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-navy-900/70">{item.text}</p>
                 </div>
               </Reveal>
             ))}
@@ -180,55 +180,51 @@ function Hero({ hero }: { hero: HomeContent['hero'] }) {
   }, [images.length])
 
   return (
-    <section className="relative isolate min-h-[calc(100vh-7rem)] overflow-hidden bg-navy-950 text-white">
-      {images.map((src, i) => (
-        <img
-          key={src + i}
-          src={src}
-          alt=""
-          className={`absolute inset-0 -z-10 h-full w-full object-cover transition-opacity duration-1000 ${
-            i === index ? 'opacity-40' : 'opacity-0'
-          }`}
-        />
-      ))}
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-950 via-navy-950/80 to-navy-900/30" />
-      <div className="container-x flex min-h-[inherit] items-center py-24">
-        <div className="max-w-3xl">
-          <Reveal>
-            <span className="eyebrow text-gold-300 before:bg-gold-300">{hero.titleTop}</span>
-          </Reveal>
-          <Reveal delay={100}>
-            <h1 className="mt-6 font-display text-5xl font-bold leading-[1.05] sm:text-6xl lg:text-7xl">{hero.title}</h1>
-          </Reveal>
-          <Reveal delay={200}>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-navy-100/85">{hero.subtitle}</p>
-          </Reveal>
-          <Reveal delay={300}>
-            <div className="mt-10 flex flex-wrap gap-4">
-              <Link to={pathForPage(hero.primaryPage)} className="btn-gold">
-                {hero.primaryLabel} <Icon name="arrow-right" size={16} />
-              </Link>
-              <Link to={pathForPage(hero.secondaryPage)} className="btn-outline">
-                {hero.secondaryLabel}
-              </Link>
+    <section className="border-b border-navy-100 bg-white">
+      <div className="container-x grid items-center gap-12 py-16 lg:grid-cols-2 lg:py-24">
+        <Reveal>
+          <p className="text-sm font-medium text-navy-500">{hero.titleTop}</p>
+          <h1 className="mt-4 text-4xl font-bold leading-tight tracking-tight text-navy-950 sm:text-5xl lg:text-6xl">
+            {hero.title}
+          </h1>
+          <p className="mt-6 max-w-xl text-lg leading-8 text-navy-900/75">{hero.subtitle}</p>
+          <div className="mt-9 flex flex-wrap gap-3">
+            <Link to={pathForPage(hero.primaryPage)} className="btn-navy">
+              {hero.primaryLabel}
+            </Link>
+            <Link to={pathForPage(hero.secondaryPage)} className="btn-outline-navy">
+              {hero.secondaryLabel}
+            </Link>
+          </div>
+        </Reveal>
+        <Reveal delay={120}>
+          <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-navy-50">
+            {images.map((src, i) => (
+              <img
+                key={src + i}
+                src={src}
+                alt=""
+                className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${
+                  i === index ? 'opacity-100' : 'opacity-0'
+                }`}
+              />
+            ))}
+          </div>
+          {images.length > 1 ? (
+            <div className="mt-4 flex justify-center gap-2">
+              {images.map((_, i) => (
+                <button
+                  key={i}
+                  type="button"
+                  aria-label={`Show photo ${i + 1}`}
+                  onClick={() => setIndex(i)}
+                  className={`h-2 rounded-full transition-all ${i === index ? 'w-6 bg-navy-900' : 'w-2 bg-navy-200'}`}
+                />
+              ))}
             </div>
-          </Reveal>
-        </div>
+          ) : null}
+        </Reveal>
       </div>
-      {images.length > 1 ? (
-        <div className="absolute bottom-8 left-0 right-0 z-10 flex justify-center gap-2">
-          {images.map((_, i) => (
-            <button
-              key={i}
-              type="button"
-              aria-label={`Show image ${i + 1}`}
-              onClick={() => setIndex(i)}
-              className={`h-2 rounded-full transition-all ${i === index ? 'w-8 bg-gold-400' : 'w-2 bg-white/40'}`}
-            />
-          ))}
-        </div>
-      ) : null}
     </section>
   )
 }
-

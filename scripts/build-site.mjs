@@ -8,7 +8,7 @@ mkdirSync('dist/site/admin', { recursive: true })
 cpSync('apps/web/dist', 'dist/site', { recursive: true })
 cpSync('apps/admin/dist', 'dist/site/admin', { recursive: true })
 
-// SPA fallbacks — order matters: admin first, then the public site.
+// SPA fallbacks, order matters: admin first, then the public site.
 writeFileSync(
   'dist/site/_redirects',
   ['/admin   /admin/index.html   200', '/admin/*   /admin/index.html   200', '/*   /index.html   200', ''].join('\n')

@@ -79,7 +79,7 @@ export function InboxView() {
             {Object.entries(s.data).map(([k, v]) => (
               <div key={k} className={String(v).length > 80 ? 'sm:col-span-2' : ''}>
                 <dt className="text-[11px] font-bold uppercase tracking-wide text-navy-900/50">{k}</dt>
-                <dd className="whitespace-pre-line text-sm text-navy-900/85">{String(v) || '—'}</dd>
+                <dd className="whitespace-pre-line text-sm text-navy-900/85">{String(v) || 'Not given'}</dd>
               </div>
             ))}
           </dl>

@@ -48,7 +48,7 @@ export function LoginView({ onSignedIn }: { onSignedIn: (user: User) => void }) 
           <Button type="submit" variant="gold" className="h-11 w-full" disabled={busy}>
             {busy ? 'Signing in…' : 'Sign in'}
           </Button>
-          <p className="text-center text-xs text-navy-900/45">Default account: admin@walsa.org — change the password after first sign-in.</p>
+          <p className="text-center text-xs text-navy-900/45">Default account: admin@walsa.org. Change the password after your first sign-in.</p>
         </form>
       </div>
     </div>

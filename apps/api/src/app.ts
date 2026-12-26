@@ -12,13 +12,14 @@ import { mediaRouter } from './routes/media.js'
 import { submissionsRouter } from './routes/submissions.js'
 import { usersRouter } from './routes/users.js'
 import { authRouter } from './routes/auth.js'
+import { membersRouter } from './routes/members.js'
 
 export interface AppOptions {
   store: KVStore
   content: ContentRepo
   storage: MediaStorage
   dataDir: string
-  /** Directory containing the built site (dist/site) — served if present. */
+  /** Directory containing the built site (dist/site), served if present. */
   siteDir?: string
   /** Directory containing bundled seed images. */
   seedDir?: string
@@ -44,6 +45,7 @@ export function createApp(opts: AppOptions): Express {
   api.use(mediaRouter({ store, storage, dataDir }))
   api.use(submissionsRouter({ store, dataDir }))
   api.use(usersRouter({ store, dataDir }))
+  api.use(membersRouter({ store, dataDir }))
   app.use('/api', api)
 
   // 404 for unknown API routes

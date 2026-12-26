@@ -29,19 +29,18 @@ export function PageHero({
   eyebrow?: string
 }) {
   return (
-    <section className="relative isolate overflow-hidden bg-navy-950 text-white">
-      {image ? (
-        <Photo src={image} alt="" className="absolute inset-0 -z-10 h-full w-full opacity-40" />
-      ) : null}
-      <div className="absolute inset-0 -z-10 bg-gradient-to-br from-navy-950 via-navy-900/90 to-navy-800/70" />
-      <div className="container-x py-20 md:py-28">
+    <section className="border-b border-navy-100 bg-white">
+      <div className={`container-x grid items-center gap-10 py-16 md:py-20 ${image ? 'lg:grid-cols-2' : ''}`}>
         <Reveal>
-          <span className="eyebrow text-gold-300 before:bg-gold-300">{eyebrow}</span>
-          <h1 className="mt-5 max-w-4xl font-display text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">
-            {title}
-          </h1>
-          {subtitle ? <p className="mt-6 max-w-2xl text-lg leading-relaxed text-navy-100/85">{subtitle}</p> : null}
+          <p className="text-sm font-medium text-navy-500">{eyebrow}</p>
+          <h1 className="mt-3 text-4xl font-bold leading-tight tracking-tight text-navy-950 sm:text-5xl">{title}</h1>
+          {subtitle ? <p className="mt-5 max-w-2xl text-lg leading-8 text-navy-900/75">{subtitle}</p> : null}
         </Reveal>
+        {image ? (
+          <Reveal delay={120}>
+            <Photo src={image} alt="" className="aspect-[4/3] w-full rounded-lg" />
+          </Reveal>
+        ) : null}
       </div>
     </section>
   )
@@ -83,7 +82,7 @@ export function Card({ children, className = '' }: { children: ReactNode; classN
 
 export function IconBadge({ name }: { name: IconName }) {
   return (
-    <span className="grid h-12 w-12 place-items-center rounded-2xl bg-navy-900 text-gold-300">
+    <span className="grid h-12 w-12 place-items-center rounded-2xl bg-navy-900 text-white">
       <Icon name={name} size={22} />
     </span>
   )
@@ -96,7 +95,7 @@ export function PersonCard({ person }: { person: Person }) {
         <Photo
           src={person.photo}
           alt={person.name}
-          className="h-40 w-40 rounded-full ring-4 ring-gold-200"
+          className="h-40 w-40 rounded-full ring-4 ring-navy-100"
         />
         {person.flagUrl ? (
           <img
@@ -107,11 +106,11 @@ export function PersonCard({ person }: { person: Person }) {
         ) : null}
       </div>
       <h3 className="mt-5 font-display text-xl font-bold text-navy-950">{person.name}</h3>
-      <p className="mt-1 text-sm font-semibold text-gold-700">{person.title}</p>
+      <p className="mt-1 text-sm font-semibold text-navy-600">{person.title}</p>
       {person.country ? <p className="mt-1 text-xs uppercase tracking-wide text-navy-900/50">{person.country}</p> : null}
       {person.bio ? <p className="mt-3 text-sm leading-relaxed text-navy-900/70">{person.bio}</p> : null}
       {person.email ? (
-        <a href={`mailto:${person.email}`} className="mt-4 break-all text-xs font-semibold text-navy-700 hover:text-gold-700">
+        <a href={`mailto:${person.email}`} className="mt-4 break-all text-xs font-semibold text-navy-700 hover:text-navy-600">
           {person.email}
         </a>
       ) : null}
@@ -121,8 +120,8 @@ export function PersonCard({ person }: { person: Person }) {
 
 export function PendingNote({ children }: { children: ReactNode }) {
   return (
-    <div className="flex items-start gap-3 rounded-2xl border border-dashed border-gold-400/60 bg-gold-100/60 p-5 text-sm text-navy-900/80">
-      <Icon name="clock" size={18} className="mt-0.5 shrink-0 text-gold-700" />
+    <div className="flex items-start gap-3 rounded-2xl border border-dashed border-navy-200 bg-navy-50/60 p-5 text-sm text-navy-900/80">
+      <Icon name="clock" size={18} className="mt-0.5 shrink-0 text-navy-600" />
       <div>{children}</div>
     </div>
   )
@@ -142,12 +141,12 @@ export function CtaBand({
   image?: string
 }) {
   return (
-    <section className="relative isolate overflow-hidden bg-navy-900 text-white">
+    <section className="relative isolate overflow-hidden bg-navy-50 text-navy-950">
       {image ? <Photo src={image} alt="" className="absolute inset-0 -z-10 h-full w-full opacity-25" /> : null}
       <div className="container-x grid items-center gap-8 py-16 md:grid-cols-[1fr_auto]">
         <Reveal>
           <h2 className="font-display text-3xl font-bold sm:text-4xl">{heading}</h2>
-          <p className="mt-4 max-w-2xl text-navy-100/85">{text}</p>
+          <p className="mt-4 max-w-2xl text-navy-900/70">{text}</p>
         </Reveal>
         <Reveal delay={120}>
           <Link to={to} className="btn-gold">

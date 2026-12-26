@@ -1,4 +1,4 @@
-// Content routes — the draft/published document, publishing, static export,
+// Content routes, the draft/published document, publishing, static export,
 // posts / events / people CRUD, and the Server-Sent Events stream.
 
 import { Router } from 'express'
@@ -9,7 +9,7 @@ import type { DraftDoc, EventItem, Person, Post } from '@walsa/shared'
 import type { ContentRepo } from '../content.js'
 import type { KVStore } from '../db.js'
 import { addClient, broadcast, removeClient } from '../sse.js'
-import { extractToken, requireAdmin, verifyToken } from '../auth.js'
+import { extractToken, isStaff, requireAdmin, verifyToken } from '../auth.js'
 
 export interface Ctx {
   store: KVStore
@@ -37,7 +37,7 @@ export function contentRouter(ctx: Ctx): Router {
         // live preview passes the admin token).
         const token = extractToken(req)
         const payload = token ? verifyToken(token, dataDir) : null
-        if (!payload) {
+        if (!payload || !isStaff(payload.role)) {
           res.status(401).json({ error: 'Authentication required to view draft content.' })
           return
         }
@@ -83,7 +83,7 @@ export function contentRouter(ctx: Ctx): Router {
     requireAdmin(dataDir),
     asyncHandler(async (_req, res) => {
       const doc = await content.publish()
-      // Static JSON export — a snapshot of the live content that can be served
+      // Static JSON export, a snapshot of the live content that can be served
       // from Cloudflare Pages/R2 without hitting the API.
       try {
         fs.mkdirSync(path.join(dataDir, 'export'), { recursive: true })

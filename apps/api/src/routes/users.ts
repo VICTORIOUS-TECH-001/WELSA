@@ -1,4 +1,4 @@
-// Admin user management — create, edit and remove studio accounts.
+// Admin user management, create, edit and remove studio accounts.
 
 import { Router } from 'express'
 import crypto from 'node:crypto'

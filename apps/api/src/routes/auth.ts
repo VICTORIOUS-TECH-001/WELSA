@@ -1,4 +1,4 @@
-// Auth routes — login, current-user lookup and password change.
+// Auth routes, login, current-user lookup and password change.
 
 import { Router } from 'express'
 import { userRepo, safeUser, signToken, checkPassword, hashPassword, requireAuth } from '../auth.js'
@@ -22,7 +22,7 @@ export function authRouter(ctx: AuthCtx): Router {
     }
     const user = (await repo.all()).find((u) => u.email.toLowerCase() === email)
     if (!user || !checkPassword(password, user.passwordHash)) {
-      // Same message for both cases — do not reveal which part was wrong.
+      // Same message for both cases, do not reveal which part was wrong.
       res.status(401).json({ error: 'Incorrect email or password.' })
       return
     }

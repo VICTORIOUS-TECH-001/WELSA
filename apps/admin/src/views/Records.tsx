@@ -23,7 +23,7 @@ const POST_FIELDS: FieldDef[] = [
   { key: 'title', label: 'Title', type: 'text' },
   { key: 'date', label: 'Date (YYYY-MM-DD)', type: 'text', placeholder: '2026-12-31' },
   { key: 'category', label: 'Category', type: 'text', placeholder: 'Announcement' },
-  { key: 'slug', label: 'Link name (slug)', type: 'text', hint: 'Optional — generated from the title if left blank.' },
+  { key: 'slug', label: 'Link name (slug)', type: 'text', hint: 'Optional. Created from the title if left blank.' },
   { key: 'excerpt', label: 'Summary', type: 'textarea', rows: 2 },
   { key: 'body', label: 'Full story', type: 'textarea', rows: 6 },
   { key: 'image', label: 'Photo', type: 'image' }
@@ -133,7 +133,7 @@ export function RecordsView({ kind }: { kind: Kind }) {
       ) : null}
 
       {visible.length === 0 && !creating ? (
-        <Empty>No {meta.title.toLowerCase()} yet. {kind === 'events' ? 'Events are “to be inserted” — add them here when ready.' : ''}</Empty>
+        <Empty>No {meta.title.toLowerCase()} yet. {kind === 'events' ? 'Events are still to be inserted. Add them here when they are ready.' : ''}</Empty>
       ) : null}
 
       <div className="space-y-4">
@@ -173,7 +173,7 @@ function RecordCard({ kind, item, onSave, onDelete }: { kind: Kind; item: Obj; o
           <p className="truncate font-semibold text-navy-950">{title}</p>
           <p className="mt-0.5 truncate text-xs text-navy-900/55">
             {kind === 'people'
-              ? `${item.title || '—'} · ${GROUPS.find((g) => g.value === item.group)?.label ?? item.group}${item.country ? ` · ${item.country}` : ''}`
+              ? `${item.title || 'Untitled'} · ${GROUPS.find((g) => g.value === item.group)?.label ?? item.group}${item.country ? ` · ${item.country}` : ''}`
               : `${item.date || 'No date'}${item.category ? ` · ${item.category}` : ''}${item.location ? ` · ${item.location}` : ''}`}
           </p>
         </div>

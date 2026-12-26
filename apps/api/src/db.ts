@@ -1,5 +1,5 @@
-// Key–value document store with three interchangeable drivers:
-//   1. Supabase Postgres (production — DATABASE_URL)
+// Key-value document store with three interchangeable drivers:
+//   1. Supabase Postgres (production. DATABASE_URL)
 //   2. SQLite via better-sqlite3 (development default)
 //   3. JSON file (fallback if SQLite is unavailable)
 // Everything (content, users, media records, submissions) is stored as JSON

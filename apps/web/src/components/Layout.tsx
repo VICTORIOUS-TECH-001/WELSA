@@ -1,4 +1,4 @@
-// Site chrome — top bar, sticky navigation with dropdowns, mobile drawer and
+// Site chrome, top bar, sticky navigation with dropdowns, mobile drawer and
 // footer. Everything here is driven by the editable site settings.
 
 import { useEffect, useState } from 'react'
@@ -6,6 +6,7 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import type { NavItem, SiteSettings } from '@walsa/shared'
 import { pathForPage } from '@walsa/shared'
 import { Icon } from './Icon'
+import { useMember } from '../member'
 
 const SOCIAL_ICONS: Record<string, Parameters<typeof Icon>[0]['name']> = {
   instagram: 'instagram',
@@ -60,13 +61,13 @@ export function Layout({ settings }: LayoutProps) {
             {settings.logoUrl ? (
               <img src={settings.logoUrl} alt="" className="h-11 w-11 shrink-0 object-contain" />
             ) : (
-              <span className="grid h-11 w-11 place-items-center rounded-full bg-navy-900 text-gold-400">
+              <span className="grid h-11 w-11 place-items-center rounded-full bg-navy-900 text-white">
                 <Icon name="scale" size={22} />
               </span>
             )}
             <span className="leading-tight">
               <span className="block font-display text-lg font-bold text-navy-950 sm:text-xl">
-                WALSA <span className="text-gold-600">Female Forum</span>
+                WALSA <span className="text-navy-600">Female Forum</span>
               </span>
               <span className="hidden text-[11px] font-semibold uppercase tracking-[0.18em] text-navy-900/50 sm:block">
                 West Africa Law Students' Association
@@ -84,10 +85,8 @@ export function Layout({ settings }: LayoutProps) {
             ))}
           </nav>
 
-          <div className="hidden lg:block">
-            <Link to={pathForPage('membership')} className="btn-gold px-5 py-2.5 text-xs uppercase tracking-wide">
-              Join the Forum
-            </Link>
+          <div className="hidden items-center gap-2 lg:flex">
+            <AccountLinks />
           </div>
 
           <button
@@ -113,20 +112,20 @@ export function Layout({ settings }: LayoutProps) {
         <Outlet />
       </main>
 
-      <footer className="bg-navy-950 text-navy-100">
+      <footer className="bg-navy-50 text-navy-900/70">
         <div className="container-x grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-4">
           <div>
             <div className="flex items-center gap-3">
               {settings.logoUrl ? (
                 <img src={settings.logoUrl} alt="" className="h-10 w-10 object-contain" />
               ) : (
-                <span className="grid h-10 w-10 place-items-center rounded-full bg-white/10 text-gold-400">
+                <span className="grid h-10 w-10 place-items-center rounded-full bg-navy-100 text-navy-600">
                   <Icon name="scale" size={20} />
                 </span>
               )}
-              <span className="font-display text-lg font-bold text-white">{settings.siteShort}</span>
+              <span className="font-display text-lg font-bold text-navy-950">{settings.siteShort}</span>
             </div>
-            <p className="mt-5 text-sm leading-relaxed text-navy-200">{settings.footerAbout}</p>
+            <p className="mt-5 text-sm leading-relaxed text-navy-900/60">{settings.footerAbout}</p>
             <div className="mt-6 flex gap-2">
               {Object.entries(settings.socials)
                 .filter(([, url]) => url)
@@ -137,7 +136,7 @@ export function Layout({ settings }: LayoutProps) {
                     target="_blank"
                     rel="noreferrer"
                     aria-label={key}
-                    className="grid h-10 w-10 place-items-center rounded-full bg-white/10 text-white transition hover:bg-gold-500 hover:text-navy-950"
+                    className="grid h-10 w-10 place-items-center rounded-full bg-navy-100 text-navy-950 transition hover:bg-navy-800 hover:text-navy-950"
                   >
                     <Icon name={SOCIAL_ICONS[key] ?? 'globe'} size={18} />
                   </a>
@@ -146,13 +145,13 @@ export function Layout({ settings }: LayoutProps) {
           </div>
 
           <nav aria-label="Footer">
-            <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-gold-400">Explore</h3>
+            <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-navy-600">Explore</h3>
             <ul className="mt-5 space-y-3 text-sm">
               {settings.nav.map((item) => (
                 <li key={item.label + item.page}>
                   <Link
                     to={pathForPage(item.page)}
-                    className="text-navy-100/85 transition hover:text-gold-300"
+                    className="text-navy-900/70 transition hover:text-navy-600"
                   >
                     {item.label}
                   </Link>
@@ -162,35 +161,35 @@ export function Layout({ settings }: LayoutProps) {
           </nav>
 
           <div>
-            <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-gold-400">Contact</h3>
+            <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-navy-600">Contact</h3>
             <ul className="mt-5 space-y-3 text-sm">
               {settings.contactEmails.map((c) => (
                 <li key={c.email}>
                   <a
                     href={`mailto:${c.email}`}
-                    className="break-all text-navy-100/85 transition hover:text-gold-300"
+                    className="break-all text-navy-900/70 transition hover:text-navy-600"
                   >
-                    <span className="block text-xs uppercase tracking-wide text-navy-300">{c.label}</span>
+                    <span className="block text-xs uppercase tracking-wide text-navy-900/60">{c.label}</span>
                     {c.email}
                   </a>
                 </li>
               ))}
-              {settings.topBarPhone ? <li className="text-navy-100/85">{settings.topBarPhone}</li> : null}
+              {settings.topBarPhone ? <li className="text-navy-900/70">{settings.topBarPhone}</li> : null}
             </ul>
           </div>
 
           <div>
-            <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-gold-400">Our Commitment</h3>
-            <p className="mt-5 text-sm leading-relaxed text-navy-200">{settings.commitment}</p>
-            <p className="mt-5 font-display text-base italic text-gold-300">{settings.tagline}</p>
+            <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-navy-600">Our Commitment</h3>
+            <p className="mt-5 text-sm leading-relaxed text-navy-900/60">{settings.commitment}</p>
+            <p className="mt-5 font-display text-base italic text-navy-600">{settings.tagline}</p>
           </div>
         </div>
 
-        <div className="border-t border-white/10">
-          <div className="container-x flex flex-col items-center justify-between gap-3 py-6 text-xs text-navy-300 sm:flex-row">
+        <div className="border-t border-navy-100">
+          <div className="container-x flex flex-col items-center justify-between gap-3 py-6 text-xs text-navy-900/60 sm:flex-row">
             <p>{copyright}</p>
             <p className="flex items-center gap-2">
-              <Icon name="scale" size={14} className="text-gold-500" />
+              <Icon name="scale" size={14} className="text-navy-600" />
               Together, We Lead. Together, We Advocate. Together, We Excel.
             </p>
           </div>
@@ -202,13 +201,13 @@ export function Layout({ settings }: LayoutProps) {
 
 function TopBar({ settings }: { settings: SiteSettings }) {
   return (
-    <div className="bg-navy-950 text-navy-100">
+    <div className="bg-navy-50 text-navy-900/70">
       <div className="container-x flex h-9 items-center justify-between gap-4 text-xs">
         <div className="flex min-w-0 items-center gap-4">
           {settings.topBarEmail ? (
             <a
               href={`mailto:${settings.topBarEmail}`}
-              className="flex items-center gap-1.5 truncate transition hover:text-gold-300"
+              className="flex items-center gap-1.5 truncate transition hover:text-navy-600"
             >
               <Icon name="mail" size={13} />
               <span className="truncate">{settings.topBarEmail}</span>
@@ -222,7 +221,7 @@ function TopBar({ settings }: { settings: SiteSettings }) {
           ) : null}
         </div>
         <div className="flex items-center gap-3">
-          <span className="hidden text-navy-300 md:inline">{settings.siteShort}</span>
+          <span className="hidden text-navy-900/60 md:inline">{settings.siteShort}</span>
           {Object.entries(settings.socials)
             .filter(([, url]) => url)
             .map(([key, url]) => (
@@ -232,7 +231,7 @@ function TopBar({ settings }: { settings: SiteSettings }) {
                 target="_blank"
                 rel="noreferrer"
                 aria-label={key}
-                className="text-navy-200 transition hover:text-gold-300"
+                className="text-navy-900/60 transition hover:text-navy-600"
               >
                 <Icon name={SOCIAL_ICONS[key] ?? 'globe'} size={14} />
               </a>
@@ -261,7 +260,7 @@ function NavEntry({ item, active }: { item: NavItem; active: boolean }) {
           <>
             {item.label}
             <span
-              className={`absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-gold-500 transition-transform duration-300 ${
+              className={`absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-navy-900 transition-transform duration-300 ${
                 isActive ? 'scale-x-100' : 'scale-x-0'
               }`}
             />
@@ -360,7 +359,7 @@ function MobileDrawer({ open, onClose, nav, openGroup, setOpenGroup }: DrawerPro
                   ) : null}
                 </div>
                 {hasChildren && isOpen ? (
-                  <div className="mb-2 ml-3 space-y-1 border-l-2 border-gold-300 pl-3">
+                  <div className="mb-2 ml-3 space-y-1 border-l-2 border-navy-200 pl-3">
                     {item.children.map((child) => (
                       <Link
                         key={child.label + child.page}
@@ -376,12 +375,33 @@ function MobileDrawer({ open, onClose, nav, openGroup, setOpenGroup }: DrawerPro
             )
           })}
         </nav>
-        <div className="border-t border-navy-900/10 p-4">
-          <Link to={pathForPage('membership')} className="btn-gold w-full">
-            Join the Forum
-          </Link>
+        <div className="space-y-3 border-t border-navy-100 p-4">
+          <AccountLinks mobile />
         </div>
       </aside>
     </div>
+  )
+}
+
+function AccountLinks({ mobile = false }: { mobile?: boolean }) {
+  const { member, ready } = useMember()
+  if (!ready) return null
+  const link = 'rounded-md px-3.5 py-2 text-sm font-semibold text-navy-900 hover:bg-navy-50'
+  if (member) {
+    return (
+      <Link to="/account" className={mobile ? 'btn-outline-navy w-full' : link}>
+        My account
+      </Link>
+    )
+  }
+  return (
+    <>
+      <Link to="/account/login" className={mobile ? 'btn-outline-navy w-full' : link}>
+        Log in
+      </Link>
+      <Link to="/account/signup" className={mobile ? 'btn-navy w-full' : 'btn-navy px-5 py-2.5 text-sm'}>
+        Sign up
+      </Link>
+    </>
   )
 }

@@ -57,20 +57,20 @@ export function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-navy-900 py-20 text-white">
+      <section className="bg-navy-50 py-20 text-navy-950">
         <div className="container-x grid gap-6 md:grid-cols-2">
           <Reveal>
-            <Card className="h-full bg-white/[0.04] text-white ring-white/10">
+            <Card className="h-full bg-navy-50 text-navy-950 ring-navy-100">
               <IconBadge name="sparkle" />
-              <h3 className="mt-6 font-display text-2xl font-bold text-gold-300">{c.visionMission.visionHeading}</h3>
-              <p className="mt-4 text-lg leading-relaxed text-navy-100/90">{c.visionMission.visionText}</p>
+              <h3 className="mt-6 font-display text-2xl font-bold text-navy-600">{c.visionMission.visionHeading}</h3>
+              <p className="mt-4 text-lg leading-relaxed text-navy-900/70">{c.visionMission.visionText}</p>
             </Card>
           </Reveal>
           <Reveal delay={120}>
-            <Card className="h-full bg-white/[0.04] text-white ring-white/10">
+            <Card className="h-full bg-navy-50 text-navy-950 ring-navy-100">
               <IconBadge name="globe" />
-              <h3 className="mt-6 font-display text-2xl font-bold text-gold-300">{c.visionMission.missionHeading}</h3>
-              <p className="mt-4 text-lg leading-relaxed text-navy-100/90">{c.visionMission.missionText}</p>
+              <h3 className="mt-6 font-display text-2xl font-bold text-navy-600">{c.visionMission.missionHeading}</h3>
+              <p className="mt-4 text-lg leading-relaxed text-navy-900/70">{c.visionMission.missionText}</p>
             </Card>
           </Reveal>
         </div>
@@ -82,7 +82,7 @@ export function AboutPage() {
           <ol className="mt-12 grid gap-5 md:grid-cols-2">
             {c.objectives.items.map((item, i) => (
               <Reveal as="li" key={i} delay={(i % 2) * 90} className="flex gap-5 rounded-2xl border border-navy-900/10 bg-ivory p-6">
-                <span className="font-display text-3xl font-bold text-gold-500">{i + 1}.</span>
+                <span className="font-display text-3xl font-bold text-navy-600">{i + 1}.</span>
                 <span className="pt-1 leading-relaxed text-navy-900/80">{item}</span>
               </Reveal>
             ))}
@@ -97,7 +97,7 @@ export function AboutPage() {
             {c.values.items.map((v, i) => (
               <Reveal key={v.title} delay={(i % 4) * 80}>
                 <Card className="h-full">
-                  <span className="grid h-11 w-11 place-items-center rounded-full bg-gold-100 font-display font-bold text-gold-700">
+                  <span className="grid h-11 w-11 place-items-center rounded-full bg-navy-50 font-display font-bold text-navy-600">
                     {v.title.charAt(0)}
                   </span>
                   <h3 className="mt-5 font-display text-xl font-bold text-navy-950">{v.title}</h3>
@@ -141,10 +141,10 @@ export function WhatWeDoPage() {
                   <Photo src={area.image} alt={area.title} className="h-[340px] w-full rounded-3xl shadow-soft" />
                 </Reveal>
                 <Reveal delay={120}>
-                  <span className="font-display text-6xl font-bold text-gold-400/60">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="font-display text-6xl font-bold text-navy-600/60">{String(i + 1).padStart(2, '0')}</span>
                   <h2 className="h-display mt-2 text-3xl sm:text-4xl">{area.title}</h2>
                   <p className="mt-5 text-lg leading-relaxed text-navy-900/75">{area.text}</p>
-                  <Icon name={AREA_ICONS[i % AREA_ICONS.length]} size={28} className="mt-6 text-gold-600" />
+                  <Icon name={AREA_ICONS[i % AREA_ICONS.length]} size={28} className="mt-6 text-navy-600" />
                 </Reveal>
               </div>
             )
@@ -178,10 +178,10 @@ export function EventsPage() {
                     <article className="card card-hover flex h-full flex-col overflow-hidden md:flex-row">
                       <Photo src={e.image} alt={e.title} className="h-48 w-full md:h-auto md:w-52" />
                       <div className="flex flex-1 flex-col p-6">
-                        <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-gold-700">
+                        <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-navy-600">
                           <Icon name="calendar" size={14} />
                           {formatDate(e.date)}
-                          {e.endDate ? ` – ${formatDate(e.endDate)}` : ''}
+                          {e.endDate ? `, ${formatDate(e.endDate)}` : ''}
                         </p>
                         <h3 className="mt-2 font-display text-xl font-bold text-navy-950">{e.title}</h3>
                         {e.location ? (
@@ -191,7 +191,7 @@ export function EventsPage() {
                         ) : null}
                         <p className="mt-3 text-sm leading-relaxed text-navy-900/70">{e.description}</p>
                         {e.url ? (
-                          <a href={e.url} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-navy-800 hover:text-gold-700">
+                          <a href={e.url} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-navy-800 hover:text-navy-600">
                             Learn more <Icon name="external" size={14} />
                           </a>
                         ) : null}
@@ -219,17 +219,17 @@ export function EventsPage() {
         </div>
       </section>
 
-      <section className="bg-navy-950 py-20 text-white">
+      <section className="bg-navy-50 py-20 text-navy-950">
         <div className="container-x">
           <SectionHeading eyebrow="Programmes" title={c.programmes.heading} intro={c.programmes.intro} />
           <ol className="mt-12 grid gap-6 md:grid-cols-2">
             {c.programmes.items.map((p, i) => (
               <Reveal as="li" key={p.title} delay={(i % 2) * 90}>
-                <div className="flex h-full gap-5 rounded-2xl border border-white/10 bg-white/[0.03] p-7">
-                  <span className="font-display text-4xl font-bold text-gold-400">{i + 1}</span>
+                <div className="flex h-full gap-5 rounded-2xl border border-navy-100 bg-navy-50 p-7">
+                  <span className="font-display text-4xl font-bold text-navy-600">{i + 1}</span>
                   <div>
                     <h3 className="font-display text-xl font-bold">{p.title}</h3>
-                    <p className="mt-3 leading-relaxed text-navy-100/75">{p.text}</p>
+                    <p className="mt-3 leading-relaxed text-navy-900/70">{p.text}</p>
                   </div>
                 </div>
               </Reveal>
@@ -263,7 +263,7 @@ export function ExecutivePage() {
               <ul className="mt-5 grid gap-2 sm:grid-cols-2">
                 {c.offices.items.map((o) => (
                   <li key={o} className="flex items-start gap-2 text-sm text-navy-900/80">
-                    <Icon name="chevron-right" size={14} className="mt-1 shrink-0 text-gold-600" />
+                    <Icon name="chevron-right" size={14} className="mt-1 shrink-0 text-navy-600" />
                     {o}
                   </li>
                 ))}
@@ -342,10 +342,10 @@ export function CountryDirectorsPage() {
         </div>
       </section>
 
-      <section className="bg-navy-950 py-20 text-white">
+      <section className="bg-navy-50 py-20 text-navy-950">
         <div className="container-x">
           <SectionHeading eyebrow="Country leadership" title="Deputy Country Directors" />
-          <div className="mt-6 max-w-3xl text-navy-100/80">
+          <div className="mt-6 max-w-3xl text-navy-900/70">
             <Paragraphs items={c.deputiesNote.paragraphs} />
           </div>
           <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
@@ -379,7 +379,7 @@ export function AmbassadorsPage() {
               <ul className="mt-6 space-y-4">
                 {c.responsibilities.items.map((item) => (
                   <li key={item} className="flex gap-3 text-navy-900/80">
-                    <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-gold-100 text-gold-700">
+                    <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-navy-50 text-navy-600">
                       <Icon name="check" size={14} />
                     </span>
                     <span className="leading-relaxed">{item}</span>
@@ -426,7 +426,7 @@ export function TaskforcePage() {
               <ul className="mt-5 space-y-3">
                 {c.structure.items.map((o) => (
                   <li key={o} className="flex items-center gap-3 text-navy-900/85">
-                    <Icon name="shield" size={18} className="text-gold-600" />
+                    <Icon name="shield" size={18} className="text-navy-600" />
                     {o}
                   </li>
                 ))}
@@ -484,7 +484,7 @@ export function AwardsPage() {
           </div>
         </div>
       </section>
-      <section className="bg-navy-950 py-20 text-white">
+      <section className="bg-navy-50 py-20 text-navy-950">
         <div className="container-x">
           <SectionHeading title={c.awardees.heading} />
           <div className="mt-10 max-w-3xl">
@@ -511,7 +511,7 @@ export function MembershipPage() {
             <ul className="mt-6 space-y-3">
               {c.involved.items.map((item) => (
                 <li key={item} className="flex gap-3 rounded-xl bg-white p-4 shadow-card">
-                  <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-navy-900 text-gold-300">
+                  <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-navy-900 text-white">
                     <Icon name="check" size={14} />
                   </span>
                   <span className="text-sm leading-relaxed text-navy-900/85">{item}</span>
@@ -556,7 +556,7 @@ export function NewsPage() {
                     <article className="card card-hover flex h-full flex-col overflow-hidden">
                       <Photo src={p.image} alt={p.title} className="h-52 w-full" />
                       <div className="flex flex-1 flex-col p-6">
-                        <p className="text-xs font-semibold uppercase tracking-wider text-gold-700">
+                        <p className="text-xs font-semibold uppercase tracking-wider text-navy-600">
                           {p.category} · {formatDate(p.date)}
                         </p>
                         <h3 className="mt-2 font-display text-xl font-bold text-navy-950">{p.title}</h3>
@@ -613,7 +613,7 @@ export function ContactPage() {
                 <a key={e.email} href={`mailto:${e.email}`} className="card card-hover flex items-center gap-4 p-5">
                   <IconBadge name="mail" />
                   <span className="min-w-0">
-                    <span className="block text-xs font-semibold uppercase tracking-wider text-gold-700">{e.label}</span>
+                    <span className="block text-xs font-semibold uppercase tracking-wider text-navy-600">{e.label}</span>
                     <span className="block break-all font-semibold text-navy-950">{e.email}</span>
                   </span>
                 </a>
@@ -641,7 +641,7 @@ export function ContactPage() {
                   href={so.url || undefined}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center gap-3 rounded-xl border border-navy-900/10 bg-white px-4 py-3 text-sm transition hover:border-gold-500"
+                  className="flex items-center gap-3 rounded-xl border border-navy-900/10 bg-white px-4 py-3 text-sm transition hover:border-navy-200"
                 >
                   <Icon name={so.icon} size={18} className="text-navy-800" />
                   <span className="min-w-0">
@@ -671,7 +671,7 @@ export function NotFoundPage() {
   return (
     <section className="grid min-h-[60vh] place-items-center bg-ivory px-4 py-24 text-center">
       <div>
-        <p className="font-display text-7xl font-bold text-gold-500">404</p>
+        <p className="font-display text-7xl font-bold text-navy-600">404</p>
         <h1 className="mt-4 font-display text-3xl font-bold text-navy-950">This page could not be found</h1>
         <Link to="/" className="btn-navy mt-8">
           Back to the homepage

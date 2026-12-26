@@ -1,7 +1,8 @@
-// Public forms — membership registration, contact, newsletter subscribe.
+// Public forms, membership registration, contact, newsletter subscribe.
 // All submissions post to /api/forms/:type/submit and appear in the admin.
 
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
+import { useMember } from '../member'
 import type { FormType } from '@walsa/shared'
 import { submitForm } from '../api'
 import { Icon } from './Icon'
@@ -19,7 +20,7 @@ interface FieldSpec {
 
 const SPECS: Record<FormType, { fields: FieldSpec[]; success: string }> = {
   membership: {
-    success: 'Thank you — your membership registration has been received.',
+    success: 'Thanks for registering. We will be in touch soon.',
     fields: [
       { name: 'fullName', label: 'Full name', required: true, placeholder: 'Your full name' },
       { name: 'email', label: 'Email address', type: 'email', required: true, placeholder: 'you@example.com' },
@@ -31,7 +32,7 @@ const SPECS: Record<FormType, { fields: FieldSpec[]; success: string }> = {
     ]
   },
   contact: {
-    success: 'Thank you — your message has been sent to the Forum.',
+    success: 'Thanks, your message has reached the Forum.',
     fields: [
       { name: 'name', label: 'Your name', required: true },
       { name: 'email', label: 'Email address', type: 'email', required: true },
@@ -59,6 +60,21 @@ export function WalsaForm({
 }) {
   const spec = SPECS[type]
   const [values, setValues] = useState<Record<string, string>>({})
+  const { member } = useMember()
+
+  // Signed-in members do not need to type their details again.
+  useEffect(() => {
+    if (!member) return
+    const prefill: Record<string, string> = {}
+    if (type === 'membership') {
+      prefill.fullName = member.name
+      prefill.institution = member.institution
+      prefill.country = member.country
+    }
+    if (type === 'contact') prefill.name = member.name
+    prefill.email = member.email
+    setValues((current) => ({ ...prefill, ...current }))
+  }, [member, type])
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [done, setDone] = useState<string | null>(null)
@@ -89,7 +105,7 @@ export function WalsaForm({
   if (done) {
     return (
       <div className={`card p-8 text-center ${className}`}>
-        <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-gold-100 text-gold-700">
+        <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-navy-50 text-navy-600">
           <Icon name="check" size={26} />
         </span>
         <p className="mt-5 font-display text-2xl font-bold text-navy-950">Thank you</p>
@@ -108,7 +124,7 @@ export function WalsaForm({
           <div key={f.name} className={f.full || f.textarea ? 'sm:col-span-2' : ''}>
             <label htmlFor={`${type}-${f.name}`} className="label">
               {f.label}
-              {f.required ? <span className="text-gold-600"> *</span> : null}
+              {f.required ? <span className="text-navy-600"> *</span> : null}
             </label>
             {f.options ? (
               <select

@@ -2,7 +2,7 @@
 // official WALSA Female Forum copy; every word and image is editable (and
 // replaceable) in the Admin Studio afterwards.
 
-import type { ContentBundle, DraftDoc, Person } from './types.js'
+import type { ContentBundle, DraftDoc, EventItem, Person, Post } from './types.js'
 
 const FLAG = (code: string) => `https://flagcdn.com/w80/${code}.png`
 
@@ -104,33 +104,33 @@ export const SEED_PAGES: Record<string, unknown> = {
       items: [
         { value: '2023', label: 'Year Established' },
         { value: '4', label: 'Participating Countries' },
-        { value: '5', label: 'Flagship Programmes' },
-        { value: '100%', label: 'Female-Led' }
+        { value: '5', label: 'Programmes' },
+        { value: '8', label: 'Objectives' }
       ]
     },
     aboutPreview: {
       badge: 'About the Forum',
-      heading: 'A Strong Network of Empowered Women in Law',
+      heading: 'Who We Are',
       text: 'The West Africa Law Students\' Association Female Forum is a regional platform dedicated to promoting the interests, participation, leadership and professional development of female law students across West Africa. The Forum provides a supportive and inclusive environment where female law students can collaborate, share experiences, develop professional competencies and participate in initiatives addressing legal, social and institutional challenges.',
       image: IMG.about,
       linkLabel: 'Learn More About Us'
     },
     workPreview: {
       badge: 'What We Do',
-      heading: 'From Advocacy to Mentorship — Work That Builds Leaders',
-      intro: 'The WALSA Female Forum translates its mission and objectives into practical activities — advocacy, capacity building, mentorship and networking, campaigns, events and programmes, and partnerships and collaboration.',
+      heading: 'What We Do',
+      intro: 'The WALSA Female Forum translates its mission and objectives into practical activities through the following areas:',
       linkLabel: 'See Our Areas of Work'
     },
     newsPreview: {
       badge: 'News and Updates',
-      heading: 'Latest from the Forum',
-      intro: 'Announcements, opportunities, campaigns and activity reports from across the region.',
+      heading: 'News and Updates',
+      intro: 'Official announcements and updates from the Forum.',
       linkLabel: 'All News and Updates',
       count: 3
     },
     cta: {
       heading: 'Join the WALSA Female Forum',
-      text: "We welcome eligible female law students who share our commitment to leadership, advocacy, unity, equality and excellence. Join us in shaping the next generation of women leaders in law — let's embark on this exciting adventure together.",
+      text: 'The WALSA Female Forum welcomes eligible female law students who share its commitment to leadership, advocacy, unity, equality and excellence.',
       buttonLabel: 'Get Involved',
       image: IMG.cta
     }
@@ -241,12 +241,12 @@ export const SEED_PAGES: Record<string, unknown> = {
     hero: {
       title: 'Events and Programmes',
       subtitle:
-        "Information about upcoming and past Forum events, conferences, webinars and conventions — and the flagship programmes that drive our work.",
+        'The WALSA Female Forum implements programmes and initiatives aimed at strengthening female leadership, legal education, professional development and regional collaboration.',
       image: IMG.events
     },
     ourEvents: {
       heading: 'Our Events',
-      intro: 'Details of upcoming and past Forum events, summits, webinars and conventions.',
+      intro: '',
       emptyNote:
         'Upcoming events will be announced here. Please check back soon, or follow our official social media platforms for updates.'
     },
@@ -462,7 +462,7 @@ export const SEED_PAGES: Record<string, unknown> = {
     },
     form: {
       heading: 'Become a Member',
-      note: 'Fill the form below to register your interest in joining the Forum. Our membership team will contact you with the next steps.',
+      note: 'Fill in the form below to register as a member of the Forum.',
       submitLabel: 'Submit Registration'
     }
   },
@@ -501,84 +501,11 @@ export const SEED_PAGES: Record<string, unknown> = {
   }
 }
 
-export const SEED_POSTS = [
-  {
-    id: 'post-website-launch',
-    title: 'Introducing the Official Website of the WALSA Female Forum',
-    slug: 'introducing-the-official-website-of-the-walsa-female-forum',
-    date: '2026-12-01',
-    category: 'Announcement',
-    excerpt:
-      'We are delighted to launch the official online home of the WALSA Female Forum — a single platform for leadership, advocacy, collaboration and empowerment across West Africa.',
-    body: [
-      'We are delighted to announce the launch of the official website of the West Africa Law Students\' Association (WALSA) Female Forum.',
-      'The website brings together everything the Forum does under one roof: our welcome address from the International Chairperson, information about the Forum and its background, our areas of work, events and programmes, the International Executive Committee, our Country Directors and Deputy Country Directors, the Campus Ambassadors Programme, the Presidential Taskforce, awards and recognition, and membership.',
-      'Visitors can also explore our official contact information and follow the Forum on our social media platforms for updates, announcements, opportunities, campaigns and activities.',
-      'Explore the site, get involved, and join us as we build a strong network of empowered women in law across West Africa.'
-    ].join('\n\n'),
-    image: IMG.events,
-    published: true
-  },
-  {
-    id: 'post-16-days-activism',
-    title: 'WALSA Female Forum Marks the 16 Days of Activism Against Gender-Based Violence',
-    slug: 'walsa-female-forum-marks-the-16-days-of-activism',
-    date: '2026-11-25',
-    category: 'Campaign',
-    excerpt:
-      'The Forum joins the region in the 16 Days of Activism Against Gender-Based Violence, amplifying student voices for gender equality and access to justice.',
-    body: [
-      'The WALSA Female Forum joins students and partners across the region in marking the 16 Days of Activism Against Gender-Based Violence.',
-      'Through our Country Directors, Campus Ambassadors and members, the Forum is amplifying awareness of women\'s rights, gender equality and access to justice within law faculties and campuses across West Africa.',
-      'We invite all members to participate in the activities organised within their institutions and countries, and to share their campaign reports with the Forum.',
-      'Together, we advocate. Together, we excel.'
-    ].join('\n\n'),
-    image: IMG.advocacy,
-    published: true
-  },
-  {
-    id: 'post-campus-ambassadors-call',
-    title: 'Call for Campus Ambassadors: Represent the Forum on Your Campus',
-    slug: 'call-for-campus-ambassadors-represent-the-forum-on-your-campus',
-    date: '2026-11-10',
-    category: 'Opportunity',
-    excerpt:
-      'Female law students across participating institutions are invited to apply to serve as Campus Ambassadors of the WALSA Female Forum.',
-    body: [
-      'The WALSA Female Forum is inviting eligible female law students to apply for the Campus Ambassadors Programme.',
-      'Campus Ambassadors serve as representatives of the Forum within their respective institutions — promoting the Forum\'s activities and objectives, encouraging participation in programmes and initiatives, sharing official announcements and opportunities, identifying issues affecting female law students, and facilitating communication between the Forum and their institutions.',
-      'Interested students should complete the membership registration form on the Get Involved page, indicating their interest in the Campus Ambassadors Programme.',
-      'Applications are reviewed on a rolling basis by the International Executive Committee.'
-    ].join('\n\n'),
-    image: IMG.hero2,
-    published: true
-  }
-]
+// Your wording marks News and Events as "to be inserted", so the site starts
+// empty and the Admin Studio adds the real items.
+export const SEED_POSTS: Post[] = []
 
-export const SEED_EVENTS = [
-  {
-    id: 'event-regional-conference',
-    title: "Inaugural Regional Female Law Students' Conference",
-    date: '2027-03-15',
-    endDate: '2027-03-17',
-    location: 'Accra, Ghana',
-    description:
-      "The first regional gathering of female law students across West Africa — three days of panel discussions, skills sessions, mentorship and networking on female leadership, legal education, gender equality and the future of the legal profession. Details and registration will be announced on this page.",
-    image: IMG.events,
-    url: ''
-  },
-  {
-    id: 'event-women-in-law-webinar',
-    title: 'Women in Law Leadership Webinar',
-    date: '2027-02-10',
-    endDate: '2027-02-10',
-    location: 'Online (Zoom)',
-    description:
-      'A virtual leadership session for female law students with experienced female legal practitioners, judges and academics. The session link will be shared with registered members.',
-    image: IMG.mentorship,
-    url: ''
-  }
-]
+export const SEED_EVENTS: EventItem[] = []
 
 export const SEED_PEOPLE: Person[] = [
   // International Executive Committee

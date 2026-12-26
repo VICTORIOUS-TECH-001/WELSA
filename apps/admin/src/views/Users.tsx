@@ -2,22 +2,63 @@
 
 import { useEffect, useState, type FormEvent } from 'react'
 import type { User } from '@walsa/shared'
-import { changePassword, createUser, deleteUser, listUsers, updateUser } from '../api'
+import { changePassword, createUser, deleteUser, listMembers, listUsers, removeMember, updateUser, type MemberSummary } from '../api'
 import { useAdmin } from '../context'
 import { Badge, Button, Field, inputCls, Panel, confirmAction } from '../ui'
 
 export function UsersView() {
   const { user, notify } = useAdmin()
   const [users, setUsers] = useState<User[]>([])
+  const [members, setMembers] = useState<MemberSummary[]>([])
 
   const load = async () => setUsers(await listUsers())
+  const loadMembers = async () => setMembers(await listMembers())
   useEffect(() => {
     load().catch((err) => notify(err instanceof Error ? err.message : 'Could not load users.', 'error'))
+    loadMembers().catch((err) => notify(err instanceof Error ? err.message : 'Could not load members.', 'error'))
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   return (
     <div className="space-y-6">
+      <Panel title={`Website members (${members.length})`}>
+        {members.length === 0 ? (
+          <p className="text-sm text-navy-900/55">No one has signed up on the website yet.</p>
+        ) : (
+          <ul className="divide-y divide-navy-900/10">
+            {members.map((m) => (
+              <li key={m.id} className="flex flex-wrap items-center gap-3 py-3">
+                <div className="min-w-0 flex-1">
+                  <p className="font-semibold text-navy-950">{m.name}</p>
+                  <p className="truncate text-xs text-navy-900/55">
+                    {m.email}
+                    {m.institution ? ` · ${m.institution}` : ''}
+                    {m.country ? ` · ${m.country}` : ''}
+                  </p>
+                </div>
+                <span className="text-xs text-navy-900/50">Joined {new Date(m.createdAt).toLocaleDateString('en-GB')}</span>
+                <Button
+                  size="sm"
+                  variant="danger"
+                  onClick={async () => {
+                    if (!confirmAction(`Remove the account for ${m.email}?`)) return
+                    try {
+                      await removeMember(m.id)
+                      await loadMembers()
+                      notify('Member account removed.')
+                    } catch (err) {
+                      notify(err instanceof Error ? err.message : 'Could not remove the account.', 'error')
+                    }
+                  }}
+                >
+                  Remove
+                </Button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </Panel>
+
       <Panel title="Team accounts">
         <ul className="divide-y divide-navy-900/10">
           {users.map((u) => (
@@ -125,8 +166,8 @@ function NewUser({ onCreated }: { onCreated: () => Promise<void> }) {
         </Field>
         <Field label="Role">
           <select className={inputCls} value={form.role} onChange={(e) => setForm({ ...form, role: e.target.value as 'admin' | 'editor' })}>
-            <option value="editor">Editor — edit content</option>
-            <option value="admin">Administrator — also manage users</option>
+            <option value="editor">Editor: can edit content</option>
+            <option value="admin">Administrator: can also manage users</option>
           </select>
         </Field>
         <div className="md:col-span-2 flex justify-end">

@@ -107,6 +107,18 @@ export const deleteSubmission = (id: string) => api<{ ok: boolean }>(`/submissio
 export const unreadCount = () => api<{ count: number }>('/submissions/unread-count')
 export type { FormType }
 
+// ── Member accounts (public visitors who sign up on the website) ───────────
+export interface MemberSummary {
+  id: string
+  email: string
+  name: string
+  institution: string
+  country: string
+  createdAt: string
+}
+export const listMembers = () => api<MemberSummary[]>('/members')
+export const removeMember = (id: string) => api<{ ok: boolean }>(`/members/${encodeURIComponent(id)}`, { method: 'DELETE' })
+
 // ── Users ───────────────────────────────────────────────────────────────────
 export const listUsers = () => api<User[]>('/users')
 export const createUser = (body: { email: string; name: string; password: string; role: 'admin' | 'editor' }) =>

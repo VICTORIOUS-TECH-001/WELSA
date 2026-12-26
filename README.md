@@ -1,6 +1,6 @@
-# WALSA Female Forum — Website & Admin Studio
+# WALSA Female Forum. Website & Admin Studio
 
-The official website of the **West Africa Law Students' Association (WALSA) Female Forum**, with a built-in **Admin Studio** that edits every word and image on the site, shows a live preview of the real website beside the editor, and publishes changes instantly — no Cloudflare rebuild needed.
+The official website of the **West Africa Law Students' Association (WALSA) Female Forum**, with a built-in **Admin Studio** that edits every word and image on the site, shows a live preview of the real website beside the editor, and publishes changes instantly, no Cloudflare rebuild needed.
 
 Layout and structure are modelled on the Commonwealth Students' Association site; all code and wording are original and written for WALSA Female Forum.
 
@@ -10,8 +10,8 @@ Layout and structure are modelled on the Commonwealth Students' Association site
 | --- | --- |
 | `packages/shared` | Content model, page registry, admin field schema and the authoritative WALSA wording/seed content (`src/seed.ts`). Used by every app. |
 | `apps/api` | Node + TypeScript (Express 5) backend: content API, publishing, media uploads, forms, auth, SSE live-update stream. Also serves the built site. |
-| `apps/web` | Public website — React + TypeScript + Tailwind CSS v4, 12 pages. |
-| `apps/admin` | Admin Studio — React + TypeScript + Tailwind, schema-driven editors, image upload/delete, live preview, Publish. Served at `/admin/`. |
+| `apps/web` | Public website. React + TypeScript + Tailwind CSS v4, 12 pages. |
+| `apps/admin` | Admin Studio. React + TypeScript + Tailwind, schema-driven editors, image upload/delete, live preview, Publish. Served at `/admin/`. |
 | `scripts/build-site.mjs` | Combines the two front-ends into `dist/site` (website at `/`, admin at `/admin/`, SPA fallback `_redirects`). |
 | `apps/api/static/seed/` | Placeholder images (replace them through the Admin Studio). |
 
@@ -43,13 +43,21 @@ npm start              # http://localhost:3000  (admin at http://localhost:3000/
 
 1. Edits in the Admin Studio autosave to the **draft** (you see "Saved as draft").
 2. The **live preview** panel on the right renders the real website with your draft, including unpublished changes (marked "Draft preview").
-3. Press **Publish**. The draft becomes the published version, a static copy is written (`data/export/published.json`), and every open browser of the website receives a live update event and refreshes its content. Visitors see the change immediately — there is no rebuild step.
+3. Press **Publish**. The draft becomes the published version, a static copy is written (`data/export/published.json`), and every open browser of the website receives a live update event and refreshes its content. Visitors see the change immediately, there is no rebuild step.
 
 Images: every image slot has **Upload new**, **Choose from library**, and **Delete image** buttons. The Media library lets you upload, describe and delete files.
 
 Anything on the site is editable: page headings and paragraphs, the welcome address, objectives and values, programmes, awards categories, contact details, social links, the navigation menu, the footer, and the lists of posts, events and people (Executive Committee, Country Directors, Deputy Country Directors, Presidential Taskforce).
 
 Form submissions (membership registration, contact messages, newsletter sign-ups) appear in **Form submissions** in the Admin Studio.
+
+## Member accounts
+
+Visitors can sign up and log in at `/account/signup` and `/account/login`. Each member has an account page where they can update their name, institution and country, change their password, and log out. Signed-in members have their details filled in on the membership, contact and newsletter forms.
+
+- Member accounts are stored separately from Admin Studio users, so a member can never open the admin or see unpublished content.
+- Admins can see and remove member accounts under Users in the Admin Studio.
+- Passwords are stored as bcrypt hashes. Sessions last 30 days.
 
 ## Configuration
 

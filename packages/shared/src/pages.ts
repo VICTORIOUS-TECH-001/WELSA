@@ -1,4 +1,4 @@
-// Registry of every page on the website — used for routing (web), the admin
+// Registry of every page on the website, used for routing (web), the admin
 // page list, and nav link resolution.
 
 export interface PageInfo {

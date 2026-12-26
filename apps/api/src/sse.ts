@@ -1,4 +1,4 @@
-// Server-Sent Events hub — pushes content changes to connected browsers so
+// Server-Sent Events hub, pushes content changes to connected browsers so
 // every visitor (and every open Admin Studio tab) sees updates instantly,
 // with no rebuild or manual refresh.
 

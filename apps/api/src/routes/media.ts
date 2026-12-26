@@ -1,4 +1,4 @@
-// Media routes — image upload, listing and deletion. Uploads go to local
+// Media routes, image upload, listing and deletion. Uploads go to local
 // disk in development or Cloudflare R2 in production (see storage.ts).
 
 import { Router } from 'express'

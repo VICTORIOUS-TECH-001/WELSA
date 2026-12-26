@@ -1,4 +1,4 @@
-// Media library — upload, describe and delete images. Deleting removes the
+// Media library, upload, describe and delete images. Deleting removes the
 // file; any page that still points at it will need a replacement image.
 
 import { useState } from 'react'
@@ -42,7 +42,7 @@ export function MediaView() {
             <input type="file" accept="image/*" multiple className="sr-only" disabled={busy} onChange={(e) => void onUpload(e.target.files)} />
           </label>
         </div>
-        <p className="mt-3 text-xs text-navy-900/50">JPEG, PNG, WebP or GIF — up to 15 MB each. Replace the placeholder photos with the official WALSA images.</p>
+        <p className="mt-3 text-xs text-navy-900/50">JPEG, PNG, WebP or GIF, up to 15 MB each. Replace the placeholder photos with the official WALSA images.</p>
       </Panel>
 
       {media.length === 0 ? (
@@ -70,7 +70,7 @@ export function MediaView() {
                       size="sm"
                       variant="danger"
                       onClick={async () => {
-                        const warning = inUse ? ' This image is still used on the site — that spot will show a broken picture until you replace it.' : ''
+                        const warning = inUse ? ' This image is still used on the site. That spot will show a broken picture until you replace it.' : ''
                         if (!confirmAction(`Delete “${m.alt || m.filename}” from the media library?${warning}`)) return
                         try {
                           await deleteMedia(m.id)

@@ -1,4 +1,4 @@
-// Server bootstrap — loads configuration, prepares the database, seeds the
+// Server bootstrap, loads configuration, prepares the database, seeds the
 // initial admin account and content, then starts listening.
 
 import 'dotenv/config'
@@ -92,7 +92,7 @@ async function main() {
   })
 
   const shutdown = async (signal: string) => {
-    console.log(`\n[boot] ${signal} received — shutting down`)
+    console.log(`\n[boot] ${signal} received, shutting down`)
     server.close(async () => {
       await store.close()
       process.exit(0)

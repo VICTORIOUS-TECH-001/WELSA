@@ -1,4 +1,4 @@
-// Media storage adapter — local disk in development, Cloudflare R2 in
+// Media storage adapter, local disk in development, Cloudflare R2 in
 // production. Which driver is active is decided purely by environment
 // variables, so no code changes are needed when moving to Cloudflare.
 
@@ -40,7 +40,7 @@ class LocalStorage implements MediaStorage {
   }
 
   async del(filename: string) {
-    // Prevent path traversal — only bare filenames are allowed.
+    // Prevent path traversal, only bare filenames are allowed.
     if (!/^[a-z0-9][a-z0-9-._]*$/i.test(filename)) return
     const file = path.join(this.localDir, filename)
     try {

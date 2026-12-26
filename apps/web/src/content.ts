@@ -62,7 +62,7 @@ export function useContent(): ContentState {
     void load()
   }, [load])
 
-  // Live updates — no rebuild, no manual refresh.
+  // Live updates, no rebuild, no manual refresh.
   useEffect(() => {
     let source: EventSource | null = null
     let timer: number | undefined
@@ -77,7 +77,7 @@ export function useContent(): ContentState {
         // EventSource retries on its own; nothing to do.
       }
     } catch {
-      /* EventSource unsupported — the site still works, just without live refresh */
+      /* EventSource unsupported, the site still works, just without live refresh */
     }
     return () => {
       source?.close()
