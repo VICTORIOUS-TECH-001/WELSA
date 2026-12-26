@@ -112,7 +112,7 @@ export function Layout({ settings }: LayoutProps) {
         <Outlet />
       </main>
 
-      <footer className="bg-navy-50 text-navy-900/70">
+      <footer className="border-t border-navy-100 bg-white text-navy-900/70">
         <div className="container-x grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-4">
           <div>
             <div className="flex items-center gap-3">
@@ -201,7 +201,7 @@ export function Layout({ settings }: LayoutProps) {
 
 function TopBar({ settings }: { settings: SiteSettings }) {
   return (
-    <div className="bg-navy-50 text-navy-900/70">
+    <div className="border-b border-navy-100 bg-white text-navy-900/70">
       <div className="container-x flex h-9 items-center justify-between gap-4 text-xs">
         <div className="flex min-w-0 items-center gap-4">
           {settings.topBarEmail ? (
@@ -260,7 +260,7 @@ function NavEntry({ item, active }: { item: NavItem; active: boolean }) {
           <>
             {item.label}
             <span
-              className={`absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-navy-900 transition-transform duration-300 ${
+              className={`absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-gold-500 transition-transform duration-300 ${
                 isActive ? 'scale-x-100' : 'scale-x-0'
               }`}
             />

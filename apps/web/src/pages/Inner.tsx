@@ -57,17 +57,17 @@ export function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-navy-50 py-20 text-navy-950">
+      <section className="bg-white py-20 text-navy-950">
         <div className="container-x grid gap-6 md:grid-cols-2">
           <Reveal>
-            <Card className="h-full bg-navy-50 text-navy-950 ring-navy-100">
+            <Card className="h-full bg-white text-navy-950 ring-navy-100">
               <IconBadge name="sparkle" />
               <h3 className="mt-6 font-display text-2xl font-bold text-navy-600">{c.visionMission.visionHeading}</h3>
               <p className="mt-4 text-lg leading-relaxed text-navy-900/70">{c.visionMission.visionText}</p>
             </Card>
           </Reveal>
           <Reveal delay={120}>
-            <Card className="h-full bg-navy-50 text-navy-950 ring-navy-100">
+            <Card className="h-full bg-white text-navy-950 ring-navy-100">
               <IconBadge name="globe" />
               <h3 className="mt-6 font-display text-2xl font-bold text-navy-600">{c.visionMission.missionHeading}</h3>
               <p className="mt-4 text-lg leading-relaxed text-navy-900/70">{c.visionMission.missionText}</p>
@@ -219,7 +219,7 @@ export function EventsPage() {
         </div>
       </section>
 
-      <section className="bg-navy-50 py-20 text-navy-950">
+      <section className="bg-white py-20 text-navy-950">
         <div className="container-x">
           <SectionHeading eyebrow="Programmes" title={c.programmes.heading} intro={c.programmes.intro} />
           <ol className="mt-12 grid gap-6 md:grid-cols-2">
@@ -342,7 +342,7 @@ export function CountryDirectorsPage() {
         </div>
       </section>
 
-      <section className="bg-navy-50 py-20 text-navy-950">
+      <section className="bg-white py-20 text-navy-950">
         <div className="container-x">
           <SectionHeading eyebrow="Country leadership" title="Deputy Country Directors" />
           <div className="mt-6 max-w-3xl text-navy-900/70">
@@ -484,7 +484,7 @@ export function AwardsPage() {
           </div>
         </div>
       </section>
-      <section className="bg-navy-50 py-20 text-navy-950">
+      <section className="bg-white py-20 text-navy-950">
         <div className="container-x">
           <SectionHeading title={c.awardees.heading} />
           <div className="mt-10 max-w-3xl">

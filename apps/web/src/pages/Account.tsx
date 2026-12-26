@@ -174,7 +174,7 @@ export function AccountPage() {
     <section className="bg-white py-16 md:py-20">
       <div className="container-x grid gap-10 lg:grid-cols-[1fr_1fr]">
         <Reveal>
-          <p className="text-sm font-medium text-navy-500">Signed in as {member.email}</p>
+          <p className="eyebrow">Signed in as {member.email}</p>
           <h1 className="mt-2 text-3xl font-bold tracking-tight text-navy-950">Hello, {member.name.split(' ')[0]}</h1>
           <p className="mt-3 leading-7 text-navy-900/70">Keep your details up to date so the Forum can reach you about events, programmes and opportunities.</p>
 

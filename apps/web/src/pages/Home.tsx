@@ -99,7 +99,7 @@ export function HomePage() {
       </section>
 
       {/* Our work */}
-      <section className="bg-navy-50 py-20 text-navy-950 md:py-28">
+      <section className="bg-white py-20 text-navy-950 md:py-28">
         <div className="container-x">
           <SectionHeading eyebrow={workPreview.badge} title={workPreview.heading} intro={workPreview.intro} />
           <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -183,11 +183,10 @@ function Hero({ hero }: { hero: HomeContent['hero'] }) {
     <section className="border-b border-navy-100 bg-white">
       <div className="container-x grid items-center gap-12 py-16 lg:grid-cols-2 lg:py-24">
         <Reveal>
-          <p className="text-sm font-medium text-navy-500">{hero.titleTop}</p>
-          <h1 className="mt-4 text-4xl font-bold leading-tight tracking-tight text-navy-950 sm:text-5xl lg:text-6xl">
-            {hero.title}
-          </h1>
-          <p className="mt-6 max-w-xl text-lg leading-8 text-navy-900/75">{hero.subtitle}</p>
+          <p className="eyebrow">{hero.titleTop}</p>
+          <h1 className="h-display mt-5 text-5xl sm:text-6xl lg:text-7xl">{hero.title}</h1>
+          <span className="gold-rule mt-8" />
+          <p className="mt-7 max-w-xl text-lg leading-8 text-navy-900/75">{hero.subtitle}</p>
           <div className="mt-9 flex flex-wrap gap-3">
             <Link to={pathForPage(hero.primaryPage)} className="btn-navy">
               {hero.primaryLabel}
@@ -198,7 +197,7 @@ function Hero({ hero }: { hero: HomeContent['hero'] }) {
           </div>
         </Reveal>
         <Reveal delay={120}>
-          <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-navy-50">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-navy-50 ring-1 ring-gold-200 ring-offset-[10px] ring-offset-white">
             {images.map((src, i) => (
               <img
                 key={src + i}

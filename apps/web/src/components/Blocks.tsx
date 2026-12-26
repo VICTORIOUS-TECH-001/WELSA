@@ -32,8 +32,9 @@ export function PageHero({
     <section className="border-b border-navy-100 bg-white">
       <div className={`container-x grid items-center gap-10 py-16 md:py-20 ${image ? 'lg:grid-cols-2' : ''}`}>
         <Reveal>
-          <p className="text-sm font-medium text-navy-500">{eyebrow}</p>
-          <h1 className="mt-3 text-4xl font-bold leading-tight tracking-tight text-navy-950 sm:text-5xl">{title}</h1>
+          <p className="eyebrow">{eyebrow}</p>
+          <h1 className="h-display mt-4 text-4xl sm:text-5xl lg:text-6xl">{title}</h1>
+          <span className="gold-rule mt-7" />
           {subtitle ? <p className="mt-5 max-w-2xl text-lg leading-8 text-navy-900/75">{subtitle}</p> : null}
         </Reveal>
         {image ? (
@@ -141,7 +142,7 @@ export function CtaBand({
   image?: string
 }) {
   return (
-    <section className="relative isolate overflow-hidden bg-navy-50 text-navy-950">
+    <section className="relative isolate overflow-hidden border-y border-gold-200 bg-white text-navy-950">
       {image ? <Photo src={image} alt="" className="absolute inset-0 -z-10 h-full w-full opacity-25" /> : null}
       <div className="container-x grid items-center gap-8 py-16 md:grid-cols-[1fr_auto]">
         <Reveal>

@@ -2,13 +2,13 @@
 
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
 
-  --color-navy-50: #f4f6f9;
-  --color-navy-100: #e6ebf2;
-  --color-navy-200: #cdd7e4;
-  --color-navy-300: #9fb1c9;
-  --color-navy-400: #6d86a6;
+  --color-navy-50: #f5f7fa;
+  --color-navy-100: #e7ecf2;
+  --color-navy-200: #cfd9e5;
+  --color-navy-300: #9db0c8;
+  --color-navy-400: #6c84a3;
   --color-navy-500: #4a6585;
   --color-navy-600: #34506f;
   --color-navy-700: #26405c;
@@ -16,19 +16,20 @@
   --color-navy-900: #112238;
   --color-navy-950: #0b1726;
 
-  --color-gold-100: #f4f6f9;
-  --color-gold-200: #e6ebf2;
-  --color-gold-300: #9fb1c9;
-  --color-gold-400: #6d86a6;
-  --color-gold-500: #112238;
-  --color-gold-600: #34506f;
-  --color-gold-700: #26405c;
+  --color-gold-50: #fdf9ef;
+  --color-gold-100: #f8efd6;
+  --color-gold-200: #efdcab;
+  --color-gold-300: #e2c17a;
+  --color-gold-400: #cfa24f;
+  --color-gold-500: #b8862e;
+  --color-gold-600: #966a1f;
+  --color-gold-700: #7a5418;
 
   --color-ivory: #ffffff;
   --color-ink: #1b2430;
 
-  --shadow-soft: 0 12px 32px -16px rgba(11, 23, 38, 0.18);
-  --shadow-card: 0 1px 2px rgba(11, 23, 38, 0.06), 0 4px 16px -8px rgba(11, 23, 38, 0.12);
+  --shadow-soft: 0 24px 48px -24px rgba(11, 23, 38, 0.22);
+  --shadow-card: 0 1px 2px rgba(11, 23, 38, 0.05), 0 8px 24px -14px rgba(11, 23, 38, 0.18);
 }
 
 html {
@@ -57,9 +58,11 @@ body {
   @apply inline-flex items-center justify-center gap-2 rounded-md px-6 py-3 text-sm font-semibold transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-navy-400 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
 }
 /* Primary action: solid ink button, white text */
-.btn-gold,
 .btn-navy {
   @apply bg-navy-900 text-white hover:bg-navy-800;
+}
+.btn-gold {
+  @apply bg-gold-500 text-white hover:bg-gold-600;
 }
 .btn-outline {
   @apply border border-navy-900 text-navy-900 hover:bg-navy-900 hover:text-white;
@@ -69,11 +72,25 @@ body {
 }
 
 .eyebrow {
-  @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-navy-500;
+  @apply inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-gold-600;
+}
+.eyebrow::before {
+  content: "";
+  @apply block h-px w-8 bg-gold-400;
 }
 
 .h-display {
-  @apply font-bold leading-[1.15] tracking-tight text-navy-950;
+  @apply font-display font-semibold leading-[1.12] tracking-tight text-navy-950;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+}
+
+.gold-rule {
+  @apply block h-px w-16 bg-gold-400;
 }
 
 .input {
@@ -86,8 +103,8 @@ body {
 .card {
   @apply rounded-lg border border-navy-100 bg-white shadow-card transition-all duration-300;
 }
-.card-hover {
-  @apply hover:-translate-y-0.5 hover:shadow-soft;
+.card-hover:hover {
+  @apply -translate-y-0.5 border-gold-200 shadow-soft;
 }
 
 .prose-walsa p {
