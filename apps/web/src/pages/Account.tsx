@@ -3,7 +3,7 @@
 import { useState, type FormEvent, type ReactNode } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { pathForPage } from '@walsa/shared'
-import { useMember } from '../member'
+import { authMessage, useMember } from '../member'
 import { memberApi, type Member } from '../api'
 import { Reveal } from '../components/Reveal'
 
@@ -24,6 +24,35 @@ function AuthShell({ title, intro, children, footer }: { title: string; intro: s
   )
 }
 
+function GoogleButton({ onClick, busy, label }: { onClick: () => void; busy: boolean; label: string }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={busy}
+      className="inline-flex w-full items-center justify-center gap-3 rounded-md border border-navy-200 bg-white px-6 py-3 text-sm font-semibold text-navy-900 transition-colors hover:border-navy-900 disabled:opacity-60"
+    >
+      <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+        <path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6C12.3 13.5 17.7 9.5 24 9.5z" />
+        <path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4 7.1-10 7.1-17.5z" />
+        <path fill="#FBBC05" d="M10.4 28.8c-.5-1.4-.8-3-.8-4.8s.3-3.3.8-4.8l-7.8-6C.9 16.5 0 20.1 0 24s.9 7.5 2.6 10.8l7.8-6z" />
+        <path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.7-4.2-13.6-9.9l-7.8 6C6.5 42.6 14.6 48 24 48z" />
+      </svg>
+      {label}
+    </button>
+  )
+}
+
+function OrDivider() {
+  return (
+    <div className="flex items-center gap-3 text-xs uppercase tracking-wide text-navy-900/40">
+      <span className="h-px flex-1 bg-navy-100" />
+      or
+      <span className="h-px flex-1 bg-navy-100" />
+    </div>
+  )
+}
+
 function FormError({ message }: { message: string | null }) {
   if (!message) return null
   return (
@@ -34,7 +63,7 @@ function FormError({ message }: { message: string | null }) {
 }
 
 export function LoginPage() {
-  const { member, login } = useMember()
+  const { member, login, loginWithGoogle } = useMember()
   const navigate = useNavigate()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -51,7 +80,20 @@ export function LoginPage() {
       await login(email.trim(), password)
       navigate('/account')
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'We could not log you in. Please try again.')
+      setError(authMessage(err))
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  async function onGoogle() {
+    setBusy(true)
+    setError(null)
+    try {
+      await loginWithGoogle()
+      navigate('/account')
+    } catch (err) {
+      setError(authMessage(err))
     } finally {
       setBusy(false)
     }
@@ -70,6 +112,9 @@ export function LoginPage() {
         </>
       }
     >
+      <div className="space-y-5">
+        <GoogleButton onClick={() => void onGoogle()} busy={busy} label="Continue with Google" />
+        <OrDivider />
       <form onSubmit={onSubmit} noValidate className="space-y-5">
         <div>
           <label htmlFor="login-email" className="label">Email address</label>
@@ -84,12 +129,13 @@ export function LoginPage() {
           {busy ? 'Logging in…' : 'Log in'}
         </button>
       </form>
+      </div>
     </AuthShell>
   )
 }
 
 export function SignupPage() {
-  const { member, signup } = useMember()
+  const { member, signup, loginWithGoogle } = useMember()
   const navigate = useNavigate()
   const [form, setForm] = useState({ name: '', email: '', password: '', institution: '', country: '' })
   const [busy, setBusy] = useState(false)
@@ -104,10 +150,27 @@ export function SignupPage() {
     setBusy(true)
     setError(null)
     try {
-      await signup(form)
+      await signup(form.email.trim(), form.password, {
+        name: form.name.trim(),
+        institution: form.institution.trim(),
+        country: form.country
+      })
       navigate('/account')
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'We could not create your account. Please try again.')
+      setError(authMessage(err))
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  async function onGoogle() {
+    setBusy(true)
+    setError(null)
+    try {
+      await loginWithGoogle()
+      navigate('/account')
+    } catch (err) {
+      setError(authMessage(err))
     } finally {
       setBusy(false)
     }
@@ -126,6 +189,9 @@ export function SignupPage() {
         </>
       }
     >
+      <div className="space-y-5">
+        <GoogleButton onClick={() => void onGoogle()} busy={busy} label="Sign up with Google" />
+        <OrDivider />
       <form onSubmit={onSubmit} noValidate className="space-y-5">
         <div>
           <label htmlFor="signup-name" className="label">Full name</label>
@@ -158,6 +224,7 @@ export function SignupPage() {
           {busy ? 'Creating your account…' : 'Create account'}
         </button>
       </form>
+      </div>
     </AuthShell>
   )
 }
@@ -204,8 +271,8 @@ export function AccountPage() {
             <button
               type="button"
               className="btn-outline-navy mt-5"
-              onClick={() => {
-                logout()
+              onClick={async () => {
+                await logout()
                 navigate('/')
               }}
             >
@@ -269,6 +336,7 @@ function ProfileForm({ initial, onSaved }: { initial: { name: string; institutio
 }
 
 function ChangePasswordForm() {
+  const { changePassword } = useMember()
   const [current, setCurrent] = useState('')
   const [next, setNext] = useState('')
   const [busy, setBusy] = useState(false)
@@ -281,12 +349,12 @@ function ChangePasswordForm() {
     setError(null)
     setDone(false)
     try {
-      await memberApi.changePassword({ currentPassword: current, newPassword: next })
+      await changePassword(current, next)
       setCurrent('')
       setNext('')
       setDone(true)
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'We could not change your password.')
+      setError(authMessage(err))
     } finally {
       setBusy(false)
     }

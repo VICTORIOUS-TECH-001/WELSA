@@ -1,10 +1,13 @@
-// Public member accounts: sign up, log in, profile and password. Members are
-// stored separately from admin users and can never reach admin routes.
+// Member accounts. Sign-in happens with Firebase (email and password, or
+// Google). The server checks each Firebase ID token, links it to a member
+// record, and issues its own session token for the website.
 
 import { Router } from 'express'
 import crypto from 'node:crypto'
+import { initializeApp, getApps } from 'firebase-admin/app'
+import { getAuth } from 'firebase-admin/auth'
 import { Repo, type KVStore } from '../db.js'
-import { checkPassword, hashPassword, requireAdmin, requireMember, signPayload } from '../auth.js'
+import { requireAdmin, requireMember, signPayload } from '../auth.js'
 
 export interface MemberAccount {
   id: string
@@ -12,7 +15,7 @@ export interface MemberAccount {
   name: string
   institution: string
   country: string
-  passwordHash: string
+  firebaseUid: string
   createdAt: string
   updatedAt: string
 }
@@ -26,7 +29,12 @@ export interface PublicMember {
   createdAt: string
 }
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+const FIREBASE_PROJECT_ID = process.env.FIREBASE_PROJECT_ID || 'walsf-4aff0'
+
+function firebaseAuth() {
+  if (getApps().length === 0) initializeApp({ projectId: FIREBASE_PROJECT_ID })
+  return getAuth()
+}
 
 function publicMember(m: MemberAccount): PublicMember {
   return { id: m.id, email: m.email, name: m.name, institution: m.institution, country: m.country, createdAt: m.createdAt }
@@ -34,6 +42,11 @@ function publicMember(m: MemberAccount): PublicMember {
 
 function clean(value: unknown, max = 200): string {
   return String(value ?? '').trim().slice(0, max)
+}
+
+function bearer(req: { header(name: string): string | undefined }): string | null {
+  const h = req.header('authorization') ?? ''
+  return h.toLowerCase().startsWith('bearer ') ? h.slice(7).trim() : null
 }
 
 export interface MembersCtx {
@@ -48,44 +61,41 @@ export function membersRouter(ctx: MembersCtx): Router {
   const issue = (m: MemberAccount) =>
     signPayload({ sub: m.id, email: m.email, role: 'member', name: m.name }, ctx.dataDir)
 
-  r.post('/members/signup', async (req, res) => {
-    const name = clean(req.body?.name)
-    const email = clean(req.body?.email, 200).toLowerCase()
-    const password = String(req.body?.password ?? '')
-    const institution = clean(req.body?.institution)
-    const country = clean(req.body?.country)
+  // Exchange a Firebase ID token for a WALSA member session.
+  r.post('/members/firebase', async (req, res) => {
+    const idToken = bearer(req)
+    if (!idToken) return res.status(401).json({ error: 'Please log in again.' })
 
-    if (!name) return res.status(400).json({ error: 'Please tell us your name.' })
-    if (!EMAIL_RE.test(email)) return res.status(400).json({ error: 'That email address does not look right.' })
-    if (password.length < 8) return res.status(400).json({ error: 'Your password needs at least 8 characters.' })
+    let decoded
+    try {
+      decoded = await firebaseAuth().verifyIdToken(idToken)
+    } catch {
+      return res.status(401).json({ error: 'Your sign-in could not be confirmed. Please log in again.' })
+    }
 
-    const existing = (await repo.all()).find((m) => m.email === email)
-    if (existing) return res.status(409).json({ error: 'An account with this email already exists. Try logging in.' })
+    const email = clean(decoded.email, 200).toLowerCase()
+    if (!email) return res.status(400).json({ error: 'Your account needs an email address.' })
 
+    const all = await repo.all()
+    let member = all.find((m) => m.firebaseUid === decoded.uid) ?? all.find((m) => m.email === email)
     const now = new Date().toISOString()
-    const member: MemberAccount = {
-      id: crypto.randomUUID(),
-      email,
-      name,
-      institution,
-      country,
-      passwordHash: hashPassword(password),
-      createdAt: now,
-      updatedAt: now
+    const suggestedName = clean(req.body?.name) || clean(decoded.name) || email.split('@')[0]
+
+    if (!member) {
+      member = {
+        id: crypto.randomUUID(),
+        email,
+        name: suggestedName,
+        institution: clean(req.body?.institution),
+        country: clean(req.body?.country),
+        firebaseUid: decoded.uid,
+        createdAt: now,
+        updatedAt: now
+      }
+    } else {
+      member = { ...member, email, firebaseUid: decoded.uid, updatedAt: now }
     }
     await repo.put(member)
-    res.status(201).json({ token: issue(member), member: publicMember(member) })
-  })
-
-  r.post('/members/login', async (req, res) => {
-    const email = clean(req.body?.email, 200).toLowerCase()
-    const password = String(req.body?.password ?? '')
-    if (!email || !password) return res.status(400).json({ error: 'Please enter your email and password.' })
-
-    const member = (await repo.all()).find((m) => m.email === email)
-    if (!member || !checkPassword(password, member.passwordHash)) {
-      return res.status(401).json({ error: 'Incorrect email or password.' })
-    }
     res.json({ token: issue(member), member: publicMember(member) })
   })
 
@@ -109,17 +119,6 @@ export function membersRouter(ctx: MembersCtx): Router {
     }
     await repo.put(updated)
     res.json(publicMember(updated))
-  })
-
-  r.post('/members/change-password', requireMember(ctx.dataDir), async (req, res) => {
-    const member = await repo.get(req.auth!.sub)
-    if (!member) return res.status(401).json({ error: 'Your account could not be found. Please log in again.' })
-    const current = String(req.body?.currentPassword ?? '')
-    const next = String(req.body?.newPassword ?? '')
-    if (!checkPassword(current, member.passwordHash)) return res.status(400).json({ error: 'Your current password is not correct.' })
-    if (next.length < 8) return res.status(400).json({ error: 'Your new password needs at least 8 characters.' })
-    await repo.put({ ...member, passwordHash: hashPassword(next), updatedAt: new Date().toISOString() })
-    res.json({ ok: true })
   })
 
   // Admin: see and remove member accounts.

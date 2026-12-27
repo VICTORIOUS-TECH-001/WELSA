@@ -53,11 +53,20 @@ Form submissions (membership registration, contact messages, newsletter sign-ups
 
 ## Member accounts
 
-Visitors can sign up and log in at `/account/signup` and `/account/login`. Each member has an account page where they can update their name, institution and country, change their password, and log out. Signed-in members have their details filled in on the membership, contact and newsletter forms.
+Visitors sign up and log in at `/account/signup` and `/account/login`, with email and password or with Google. Sign-in runs on Firebase (project `walsf-4aff0`). The website sends the Firebase token to `POST /api/members/firebase`, the server verifies it, and it returns a WALSA session. The account page lets members update their details, change their password, and log out.
 
-- Member accounts are stored separately from Admin Studio users, so a member can never open the admin or see unpublished content.
-- Admins can see and remove member accounts under Users in the Admin Studio.
-- Passwords are stored as bcrypt hashes. Sessions last 30 days.
+**One-time Firebase console setup** (Authentication, then Sign-in method):
+
+1. Enable **Email/Password**.
+2. Enable **Google**, choose a support email.
+3. Under Settings, Authorized domains: add `localhost`, your production domain, and the preview host for this sandbox.
+
+Other notes:
+
+- Member accounts are separate from Admin Studio users. A member cannot open the admin or see unpublished content.
+- Admins see and remove member accounts under Users in the Admin Studio.
+- Set `FIREBASE_PROJECT_ID` on the server if the project changes. It defaults to `walsf-4aff0`.
+- Accounts created before Firebase sign-in was added are matched by email the first time that person signs in with Firebase.
 
 ## Configuration
 

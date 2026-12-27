@@ -101,13 +101,14 @@ async function authedRequest<T>(path: string, init: RequestInit = {}): Promise<T
 }
 
 export const memberApi = {
-  signup: (body: { name: string; email: string; password: string; institution: string; country: string }) =>
-    request<{ token: string; member: Member }>('/members/signup', { method: 'POST', body: JSON.stringify(body) }),
-  login: (body: { email: string; password: string }) =>
-    request<{ token: string; member: Member }>('/members/login', { method: 'POST', body: JSON.stringify(body) }),
+  /** Trade a Firebase ID token for a WALSA member session. */
+  exchange: (idToken: string, details: { name?: string; institution?: string; country?: string }) =>
+    request<{ token: string; member: Member }>('/members/firebase', {
+      method: 'POST',
+      headers: { authorization: `Bearer ${idToken}` },
+      body: JSON.stringify(details)
+    }),
   me: () => authedRequest<Member>('/members/me'),
   update: (body: { name: string; institution: string; country: string }) =>
-    authedRequest<Member>('/members/me', { method: 'PUT', body: JSON.stringify(body) }),
-  changePassword: (body: { currentPassword: string; newPassword: string }) =>
-    authedRequest<{ ok: boolean }>('/members/change-password', { method: 'POST', body: JSON.stringify(body) })
+    authedRequest<Member>('/members/me', { method: 'PUT', body: JSON.stringify(body) })
 }
