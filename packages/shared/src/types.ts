@@ -222,6 +222,11 @@ export interface NewsPageContent {
   intro: { paragraphs: string[] }
 }
 
+export interface TextPageContent {
+  hero: HeroSection
+  intro: { paragraphs: string[] }
+}
+
 export interface ContactContent {
   hero: HeroSection
   intro: { heading: string; paragraphs: string[] }

@@ -517,6 +517,70 @@ export const PAGE_DEFS: PageDef[] = [
     ]
   },
   {
+    id: 'resources',
+    title: 'Resources',
+    shortTitle: 'Resources',
+    icon: 'book',
+    path: '/resources',
+    editable: true,
+    sections: [
+      heroSection(),
+      {
+        key: 'intro',
+        label: 'Introduction',
+        fields: [{ key: 'paragraphs', label: 'Paragraphs', type: 'stringlist' }]
+      }
+    ]
+  },
+  {
+    id: 'research-unit',
+    title: 'Research Unit',
+    shortTitle: 'Research Unit',
+    icon: 'book',
+    path: '/team/research-unit',
+    editable: true,
+    sections: [
+      heroSection(),
+      {
+        key: 'intro',
+        label: 'Introduction',
+        fields: [{ key: 'paragraphs', label: 'Paragraphs', type: 'stringlist' }]
+      }
+    ]
+  },
+  {
+    id: 'communications-unit',
+    title: 'Communications Unit',
+    shortTitle: 'Communications Unit',
+    icon: 'megaphone',
+    path: '/team/communications-unit',
+    editable: true,
+    sections: [
+      heroSection(),
+      {
+        key: 'intro',
+        label: 'Introduction',
+        fields: [{ key: 'paragraphs', label: 'Paragraphs', type: 'stringlist' }]
+      }
+    ]
+  },
+  {
+    id: 'subscribe',
+    title: 'Subscribe',
+    shortTitle: 'Subscribe',
+    icon: 'send',
+    path: '/subscribe',
+    editable: true,
+    sections: [
+      heroSection(),
+      {
+        key: 'intro',
+        label: 'Introduction',
+        fields: [{ key: 'paragraphs', label: 'Paragraphs', type: 'stringlist' }]
+      }
+    ]
+  },
+  {
     id: 'contact',
     title: 'Contact Us',
     shortTitle: 'Contact',

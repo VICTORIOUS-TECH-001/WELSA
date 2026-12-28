@@ -7,6 +7,10 @@ import type { DraftDoc, PublishedDoc } from '@walsa/shared'
 const DRAFT_KEY = 'draft_content'
 const PUBLISHED_KEY = 'published_content'
 const VERSION_KEY = 'published_version'
+const MIGRATION_KEY = 'content_migration'
+// Bump when the seed gains pages or the menu changes. Each bump runs once
+// on existing installs: missing pages are added and the menu is replaced.
+const MIGRATION_VERSION = 2
 
 export class ContentRepo {
   constructor(private store: KVStore) {}
@@ -62,5 +66,22 @@ export class ContentRepo {
       await this.publish()
       console.log('[content] Published initial content (v1)')
     }
+    await this.migrate()
+  }
+
+  /** Brings stored content up to date with the seed. Existing edits are kept. */
+  async migrate(): Promise<void> {
+    const done = parseInt((await this.store.get(MIGRATION_KEY)) ?? '0', 10) || 0
+    if (done >= MIGRATION_VERSION) return
+    const draft = await this.getDraft()
+    const seed = buildSeedDraft()
+    for (const [id, value] of Object.entries(seed.pages)) {
+      if (!(id in draft.pages)) draft.pages[id] = value
+    }
+    if (done < 2) draft.settings = { ...draft.settings, nav: seed.settings.nav }
+    await this.saveDraft(draft)
+    if (await this.getPublished()) await this.publish()
+    await this.store.set(MIGRATION_KEY, String(MIGRATION_VERSION))
+    console.log(`[content] Migrated content to version ${MIGRATION_VERSION}`)
   }
 }

@@ -25,6 +25,8 @@ import {
 import { Icon } from './components/Icon'
 import { MemberProvider } from './member'
 import { AccountPage, LoginPage, SignupPage } from './pages/Account'
+import { TextPage } from './pages/TextPage'
+import { SubscribeForm } from './components/Forms'
 
 const COMPONENTS: Record<string, ComponentType> = {
   home: HomePage,
@@ -38,7 +40,13 @@ const COMPONENTS: Record<string, ComponentType> = {
   'presidential-taskforce': TaskforcePage,
   awards: AwardsPage,
   membership: MembershipPage,
-  contact: ContactPage
+  contact: ContactPage,
+  resources: () => <TextPage id="resources" />,
+  'research-unit': () => <TextPage id="research-unit" />,
+  'communications-unit': () => <TextPage id="communications-unit" />,
+  subscribe: () => <TextPage id="subscribe">
+    <SubscribeForm />
+  </TextPage>
 }
 
 export function App() {

@@ -34,14 +34,17 @@ export const SEED_SETTINGS = {
   },
   nav: [
     { label: 'Home', page: 'home', children: [] },
-    { label: 'About Us', page: 'about', children: [] },
-    { label: 'What We Do', page: 'what-we-do', children: [] },
+    { label: 'News', page: 'news', children: [] },
+    { label: 'Events', page: 'events', children: [] },
     {
-      label: 'News & Events',
-      page: 'news',
+      label: 'About Us',
+      page: 'about',
       children: [
-        { label: 'News and Updates', page: 'news' },
-        { label: 'Events and Programmes', page: 'events' }
+        { label: 'About Us', page: 'about' },
+        { label: 'What We Do', page: 'what-we-do' },
+        { label: 'Awards and Recognition', page: 'awards' },
+        { label: 'Resources', page: 'resources' },
+        { label: 'Contact Us', page: 'contact' }
       ]
     },
     {
@@ -50,13 +53,14 @@ export const SEED_SETTINGS = {
       children: [
         { label: 'Executive Committee', page: 'executive-committee' },
         { label: 'Country Representatives', page: 'country-directors' },
+        { label: 'Research Unit', page: 'research-unit' },
+        { label: 'Communications Unit', page: 'communications-unit' },
         { label: 'Campus Ambassadors', page: 'campus-ambassadors' },
         { label: 'Presidential Taskforce', page: 'presidential-taskforce' }
       ]
     },
-    { label: 'Awards', page: 'awards', children: [] },
-    { label: 'Get Involved', page: 'membership', children: [] },
-    { label: 'Contact Us', page: 'contact', children: [] }
+    { label: 'Members', page: 'membership', children: [] },
+    { label: 'Subscribe', page: 'subscribe', children: [] }
   ],
   footerAbout:
     'The West Africa Law Students\' Association (WALSA) Female Forum is a regional platform dedicated to promoting the interests, participation, leadership and professional development of female law students across West Africa.',
@@ -481,6 +485,57 @@ export const SEED_PAGES: Record<string, unknown> = {
     }
   },
 
+  resources: {
+    hero: {
+      title: 'Resources',
+      subtitle: 'For members and the public',
+      image: IMG.capacity
+    },
+    intro: {
+      paragraphs: [
+        'Documents, toolkits, reports and other materials for members and the public.',
+        'Files are added here as they are published. Titles and descriptions are to be inserted.'
+      ]
+    }
+  },
+  'research-unit': {
+    hero: {
+      title: 'Research Unit',
+      subtitle: 'Research on the issues facing female law students',
+      image: IMG.advocacy
+    },
+    intro: {
+      paragraphs: [
+        'The team focused on research and reports on student issues.',
+        'Names, photos and further details are to be inserted.'
+      ]
+    }
+  },
+  'communications-unit': {
+    hero: {
+      title: 'Communications Unit',
+      subtitle: 'Media, public relations and online presence',
+      image: IMG.campaign
+    },
+    intro: {
+      paragraphs: [
+        'The team handling media, public relations, and online presence.',
+        'Names, photos and further details are to be inserted.'
+      ]
+    }
+  },
+  subscribe: {
+    hero: {
+      title: 'Subscribe',
+      subtitle: 'Stay connected with the Forum',
+      image: IMG.hero2
+    },
+    intro: {
+      paragraphs: [
+        'Subscribe to receive announcements, opportunities and campaign updates.'
+      ]
+    }
+  },
   contact: {
     hero: {
       title: 'Contact Us',

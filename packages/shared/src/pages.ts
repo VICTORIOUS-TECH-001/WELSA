@@ -21,6 +21,10 @@ export const PAGES: PageInfo[] = [
   { id: 'presidential-taskforce', path: '/team/presidential-taskforce', title: 'Presidential Taskforce', shortTitle: 'Presidential Taskforce', icon: 'taskforce' },
   { id: 'awards', path: '/awards', title: 'Awards and Recognition', shortTitle: 'Awards', icon: 'award' },
   { id: 'membership', path: '/membership', title: 'Membership and Get Involved', shortTitle: 'Membership', icon: 'members' },
+  { id: 'resources', path: '/resources', title: 'Resources', shortTitle: 'Resources', icon: 'book' },
+  { id: 'research-unit', path: '/team/research-unit', title: 'Research Unit', shortTitle: 'Research Unit', icon: 'book' },
+  { id: 'communications-unit', path: '/team/communications-unit', title: 'Communications Unit', shortTitle: 'Communications Unit', icon: 'megaphone' },
+  { id: 'subscribe', path: '/subscribe', title: 'Subscribe', shortTitle: 'Subscribe', icon: 'send' },
   { id: 'contact', path: '/contact', title: 'Contact Us', shortTitle: 'Contact', icon: 'contact' }
 ]
 

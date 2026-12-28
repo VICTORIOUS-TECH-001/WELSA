@@ -7,6 +7,7 @@ import type { NavItem, SiteSettings } from '@walsa/shared'
 import { pathForPage } from '@walsa/shared'
 import { Icon } from './Icon'
 import { useMember } from '../member'
+import { ThemeToggle } from '../theme'
 
 const SOCIAL_ICONS: Record<string, Parameters<typeof Icon>[0]['name']> = {
   instagram: 'instagram',
@@ -222,6 +223,7 @@ function TopBar({ settings }: { settings: SiteSettings }) {
         </div>
         <div className="flex items-center gap-3">
           <span className="hidden text-navy-900/60 md:inline">{settings.siteShort}</span>
+          <ThemeToggle />
           {Object.entries(settings.socials)
             .filter(([, url]) => url)
             .map(([key, url]) => (
