@@ -114,7 +114,7 @@ export function Layout({ settings }: LayoutProps) {
       </main>
 
       <footer className="border-t border-navy-100 bg-white text-navy-900/70">
-        <div className="container-x grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-4">
+        <div className="container-x grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-3">
           <div>
             <div className="flex items-center gap-3">
               {settings.logoUrl ? (
@@ -179,11 +179,6 @@ export function Layout({ settings }: LayoutProps) {
             </ul>
           </div>
 
-          <div>
-            <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-navy-600">Our Commitment</h3>
-            <p className="mt-5 text-sm leading-relaxed text-navy-900/60">{settings.commitment}</p>
-            <p className="mt-5 font-display text-base italic text-navy-600">{settings.tagline}</p>
-          </div>
         </div>
 
         <div className="border-t border-navy-100">
