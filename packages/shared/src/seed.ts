@@ -66,7 +66,7 @@ export const SEED_SETTINGS = {
     'The West Africa Law Students\' Association (WALSA) Female Forum is a regional platform dedicated to promoting the interests, participation, leadership and professional development of female law students across West Africa.',
   commitment:
     'The WALSA Female Forum remains committed to building a generation of women who are knowledgeable, confident, professionally competent and prepared to contribute meaningfully to the legal profession and society.',
-  copyright: '© {year} West Africa Law Students\' Association (WALSA) Female Forum. All rights reserved.',
+  copyright: '© {year} Victorious Tech Institute. All rights reserved.',
   contactEmails: [
     { label: 'Official Email', email: 'walsafemaleforumintl@gmail.com' },
     { label: 'Chairperson', email: 'intlchairpersonwalsaff@gmail.com' }
