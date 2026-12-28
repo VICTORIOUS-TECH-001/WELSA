@@ -16,7 +16,8 @@
     "build": "npm run build:web && npm run build:admin && node scripts/build-site.mjs",
     "start": "cross-env NODE_ENV=production tsx apps/api/src/index.ts",
     "serve": "tsx apps/api/src/index.ts",
-    "typecheck": "tsc -p packages/shared --noEmit && tsc -p apps/api --noEmit && tsc -p apps/web --noEmit && tsc -p apps/admin --noEmit"
+    "typecheck": "tsc -p packages/shared --noEmit && tsc -p apps/api --noEmit && tsc -p apps/web --noEmit && tsc -p apps/admin --noEmit",
+    "deploy": "npm run build && wrangler deploy"
   },
   "devDependencies": {
     "tsx": "^4.19.2",
