@@ -185,7 +185,6 @@ function Hero({ hero }: { hero: HomeContent['hero'] }) {
         <Reveal>
           <p className="eyebrow">{hero.titleTop}</p>
           <h1 className="h-display mt-5 text-5xl sm:text-6xl lg:text-7xl">{hero.title}</h1>
-          <span className="gold-rule mt-8" />
           <p className="mt-7 max-w-xl text-lg leading-8 text-navy-900/75">{hero.subtitle}</p>
           <div className="mt-9 flex flex-wrap gap-3">
             <Link to={pathForPage(hero.primaryPage)} className="btn-navy">

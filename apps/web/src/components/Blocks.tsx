@@ -34,7 +34,6 @@ export function PageHero({
         <Reveal>
           <p className="eyebrow">{eyebrow}</p>
           <h1 className="h-display mt-4 text-4xl sm:text-5xl lg:text-6xl">{title}</h1>
-          <span className="gold-rule mt-7" />
           {subtitle ? <p className="mt-5 max-w-2xl text-lg leading-8 text-navy-900/75">{subtitle}</p> : null}
         </Reveal>
         {image ? (
