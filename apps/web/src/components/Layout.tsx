@@ -184,10 +184,6 @@ export function Layout({ settings }: LayoutProps) {
         <div className="border-t border-navy-100">
           <div className="container-x flex flex-col items-center justify-between gap-3 py-6 text-xs text-navy-900/60 sm:flex-row">
             <p>{copyright}</p>
-            <p className="flex items-center gap-2">
-              <Icon name="scale" size={14} className="text-navy-600" />
-              Together, We Lead. Together, We Advocate. Together, We Excel.
-            </p>
           </div>
         </div>
       </footer>
