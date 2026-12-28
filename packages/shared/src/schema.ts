@@ -10,6 +10,7 @@ export type FieldType =
   | 'md'
   | 'number'
   | 'image'
+  | 'gallery'
   | 'page' // select that resolves to a page id
   | 'stringlist' // list of strings
   | 'objectlist' // repeatable group of fields
@@ -84,7 +85,7 @@ export const PAGE_DEFS: PageDef[] = [
           { key: 'titleTop', label: 'Small line above title', type: 'text' },
           { key: 'title', label: 'Main title', type: 'text' },
           { key: 'subtitle', label: 'Intro sentence', type: 'textarea', rows: 3 },
-          { key: 'images', label: 'Rotating images', type: 'stringlist', hint: 'Shown one after another in the hero.' },
+          { key: 'images', label: 'Rotating photos', type: 'gallery', hint: 'Regional or group photograph of members or representatives. Several photos rotate in the banner.' },
           { key: 'primaryLabel', label: 'Primary button label', type: 'text' },
           { ...PAGE_SELECT, key: 'primaryPage', label: 'Primary button links to' },
           { key: 'secondaryLabel', label: 'Secondary button label', type: 'text' },
@@ -174,7 +175,7 @@ export const PAGE_DEFS: PageDef[] = [
     path: '/about',
     editable: true,
     sections: [
-      heroSection('A general photograph of members across participating countries works well here.'),
+      heroSection('General photograph of members across participating countries.'),
       {
         key: 'whoWeAre',
         label: 'Who We Are',
@@ -237,7 +238,7 @@ export const PAGE_DEFS: PageDef[] = [
     path: '/what-we-do',
     editable: true,
     sections: [
-      heroSection(),
+      heroSection('Photographs illustrating advocacy and awareness campaigns, capacity-building programmes and workshops, mentorship and networking, campaigns and community engagements, events and conferences, and partnerships and collaborations.'),
       {
         key: 'intro',
         label: 'Introduction',
@@ -274,7 +275,12 @@ export const PAGE_DEFS: PageDef[] = [
     path: '/events',
     editable: true,
     sections: [
-      heroSection('Photographs from completed events, flyers and banners work well here.'),
+      heroSection('Photographs from completed events and activities, event flyers and banners, programme and campaign photographs, and screenshots of online meetings and webinars.'),
+      {
+        key: 'gallery',
+        label: 'Photo gallery',
+        fields: [{ key: 'photos', label: 'Photos', type: 'gallery', hint: 'Photographs from completed events and activities, programme and campaign photographs, event flyers and banners, screenshots of online meetings and webinars, photographs from the 16 Days of Activism Campaign, and other activity reports and supporting images.' }]
+      },
       {
         key: 'ourEvents',
         label: 'Our Events',
@@ -322,7 +328,7 @@ export const PAGE_DEFS: PageDef[] = [
     path: '/team/executive-committee',
     editable: true,
     sections: [
-      heroSection(),
+      heroSection('Group or regional photograph. Each member\'s individual portrait goes on their card.'),
       {
         key: 'intro',
         label: 'Introduction',
@@ -352,7 +358,7 @@ export const PAGE_DEFS: PageDef[] = [
     path: '/team/country-directors',
     editable: true,
     sections: [
-      heroSection(),
+      heroSection('Country flags accompany each country profile. Each officer\'s individual portrait goes on their card.'),
       {
         key: 'intro',
         label: 'Introduction',
@@ -383,7 +389,12 @@ export const PAGE_DEFS: PageDef[] = [
     path: '/team/campus-ambassadors',
     editable: true,
     sections: [
-      heroSection('A group photograph of Campus Ambassadors works well here.'),
+      heroSection('Group photograph of Campus Ambassadors, where available.'),
+      {
+        key: 'gallery',
+        label: 'Photo gallery',
+        fields: [{ key: 'photos', label: 'Photos', type: 'gallery', hint: 'Group photograph of Campus Ambassadors, where available.' }]
+      },
       {
         key: 'intro',
         label: 'Introduction',
@@ -412,7 +423,7 @@ export const PAGE_DEFS: PageDef[] = [
     path: '/team/presidential-taskforce',
     editable: true,
     sections: [
-      heroSection(),
+      heroSection('Individual photographs of the Chief of Staff, the Executive Assistant to the International Chairperson, and the Liaison Officer to the International Chairperson.'),
       {
         key: 'intro',
         label: 'Introduction',
@@ -443,7 +454,12 @@ export const PAGE_DEFS: PageDef[] = [
     path: '/awards',
     editable: true,
     sections: [
-      heroSection('Photographs of award recipients, presentations and ceremonies work well here.'),
+      heroSection('Photographs of award recipients, award presentations and certificates, and recognition ceremonies.'),
+      {
+        key: 'gallery',
+        label: 'Photo gallery',
+        fields: [{ key: 'photos', label: 'Photos', type: 'gallery', hint: 'Photographs of award recipients, award presentations and certificates, and recognition ceremonies.' }]
+      },
       {
         key: 'intro',
         label: 'Introduction',
@@ -475,7 +491,12 @@ export const PAGE_DEFS: PageDef[] = [
     path: '/membership',
     editable: true,
     sections: [
-      heroSection('A group photograph of members works well here.'),
+      heroSection('Group photograph of members, and photographs of members taking part in activities and programmes.'),
+      {
+        key: 'gallery',
+        label: 'Photo gallery',
+        fields: [{ key: 'photos', label: 'Photos', type: 'gallery', hint: 'Group photograph of members, and photographs showing member participation in activities and programmes.' }]
+      },
       {
         key: 'intro',
         label: 'Introduction',
@@ -508,7 +529,12 @@ export const PAGE_DEFS: PageDef[] = [
     path: '/news',
     editable: true,
     sections: [
-      heroSection('Official announcements, campaign graphics and press photos work well here.'),
+      heroSection('Photographs accompanying news articles, official announcements and campaign graphics, partnership and collaboration photographs, and press statements.'),
+      {
+        key: 'gallery',
+        label: 'Photo gallery',
+        fields: [{ key: 'photos', label: 'Photos', type: 'gallery', hint: 'Photographs accompanying news articles, official announcements and campaign graphics, partnership and collaboration photographs, press statements and programme highlights.' }]
+      },
       {
         key: 'intro',
         label: 'Introduction',
@@ -588,7 +614,7 @@ export const PAGE_DEFS: PageDef[] = [
     path: '/contact',
     editable: true,
     sections: [
-      heroSection(),
+      heroSection('Optional group photograph or regional banner.'),
       {
         key: 'intro',
         label: 'Introduction',

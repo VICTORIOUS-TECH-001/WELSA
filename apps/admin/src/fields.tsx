@@ -69,6 +69,8 @@ export function FieldInput({ def, value, onChange }: { def: FieldDef; value: any
       )
     case 'image':
       return <ImageField label={def.label} hint={def.hint} value={value ?? ''} onChange={onChange} />
+    case 'gallery':
+      return <GalleryField label={def.label} hint={def.hint} value={Array.isArray(value) ? value : []} onChange={onChange} />
     case 'stringlist':
       return <StringList label={def.label} hint={def.hint} value={Array.isArray(value) ? value : []} onChange={onChange} />
     case 'objectlist':
@@ -296,5 +298,73 @@ export function Section({ title, description, children }: { title: string; descr
       </div>
       {children}
     </div>
+  )
+}
+
+export function GalleryField({ label, hint, value, onChange }: { label: string; hint?: string; value: string[]; onChange: (urls: string[]) => void }) {
+  const { notify } = useAdmin()
+  const [busy, setBusy] = useState(false)
+  const photos = Array.isArray(value) ? value.filter(Boolean) : []
+
+  async function onFiles(files: FileList | null) {
+    if (!files || files.length === 0) return
+    setBusy(true)
+    try {
+      const added: string[] = []
+      for (const file of Array.from(files)) {
+        const item = await uploadMedia(file, label)
+        added.push(item.url)
+      }
+      onChange([...photos, ...added])
+      notify(added.length === 1 ? 'Photo added.' : `${added.length} photos added.`)
+    } catch (err) {
+      notify(err instanceof Error ? err.message : 'Upload failed.', 'error')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <Field label={label} hint={hint}>
+      <div className="space-y-3 rounded-xl border border-navy-900/10 bg-navy-50/40 p-3">
+        {photos.length === 0 ? (
+          <p className="py-6 text-center text-xs text-navy-900/50">No photos yet. Add some below.</p>
+        ) : (
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
+            {photos.map((url, i) => (
+              <div key={`${url}-${i}`} className="relative overflow-hidden rounded-lg border border-navy-900/10 bg-navy-100">
+                <img src={url} alt="" className="h-28 w-full object-cover" />
+                <button
+                  type="button"
+                  className="absolute right-1.5 top-1.5 rounded-md bg-white/95 px-2 py-1 text-xs font-semibold text-red-600 shadow hover:bg-white"
+                  onClick={() => {
+                    if (confirmAction('Delete this photo from the gallery?')) onChange(photos.filter((_, j) => j !== i))
+                  }}
+                >
+                  Delete
+                </button>
+              </div>
+            ))}
+          </div>
+        )}
+        <div className="flex flex-wrap items-center gap-2">
+          <label className="inline-flex h-9 cursor-pointer items-center rounded-lg bg-navy-900 px-4 text-xs font-semibold text-white hover:bg-navy-800">
+            {busy ? 'Uploading…' : 'Add photos'}
+            <input
+              type="file"
+              accept="image/*"
+              multiple
+              className="sr-only"
+              disabled={busy}
+              onChange={(e) => {
+                void onFiles(e.target.files)
+                e.target.value = ''
+              }}
+            />
+          </label>
+          <span className="text-xs text-navy-900/50">{photos.length} photo{photos.length === 1 ? '' : 's'}</span>
+        </div>
+      </div>
+    </Field>
   )
 }

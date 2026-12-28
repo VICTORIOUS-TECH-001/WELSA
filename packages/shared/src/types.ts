@@ -169,6 +169,7 @@ export interface WhatWeDoContent {
 }
 
 export interface EventsContent {
+  gallery?: { photos: string[] }
   hero: HeroSection
   ourEvents: { heading: string; intro: string; emptyNote: string }
   activities: { heading: string; paragraphs: string[]; image: string }
@@ -190,6 +191,7 @@ export interface CountryDirectorsContent {
 }
 
 export interface AmbassadorsContent {
+  gallery?: { photos: string[] }
   hero: HeroSection
   intro: { paragraphs: string[] }
   responsibilities: { heading: string; items: string[] }
@@ -204,6 +206,7 @@ export interface TaskforceContent {
 }
 
 export interface AwardsContent {
+  gallery?: { photos: string[] }
   hero: HeroSection
   intro: { paragraphs: string[] }
   categories: { heading: string; items: string[] }
@@ -211,6 +214,7 @@ export interface AwardsContent {
 }
 
 export interface MembershipContent {
+  gallery?: { photos: string[] }
   hero: HeroSection
   intro: { paragraphs: string[] }
   involved: { heading: string; items: string[] }
@@ -218,6 +222,7 @@ export interface MembershipContent {
 }
 
 export interface NewsPageContent {
+  gallery?: { photos: string[] }
   hero: HeroSection
   intro: { paragraphs: string[] }
 }

@@ -242,6 +242,7 @@ export const SEED_PAGES: Record<string, unknown> = {
   },
 
   events: {
+    gallery: { photos: [IMG.events, IMG.capacity, IMG.campaign, IMG.hero1] },
     hero: {
       title: 'Events and Programmes',
       subtitle:
@@ -349,6 +350,7 @@ export const SEED_PAGES: Record<string, unknown> = {
   },
 
   'campus-ambassadors': {
+    gallery: { photos: [IMG.mentorship] },
     hero: {
       title: 'Campus Ambassadors Programme',
       subtitle:
@@ -411,6 +413,7 @@ export const SEED_PAGES: Record<string, unknown> = {
   },
 
   awards: {
+    gallery: { photos: [IMG.cta, IMG.hero2] },
     hero: {
       title: 'Awards and Recognition',
       subtitle: 'Celebrating Excellence and Leadership',
@@ -440,6 +443,7 @@ export const SEED_PAGES: Record<string, unknown> = {
   },
 
   membership: {
+    gallery: { photos: [IMG.hero1, IMG.mentorship] },
     hero: {
       title: 'Membership and Get Involved',
       subtitle: 'Join a growing community of female law students across West Africa.',
@@ -472,6 +476,7 @@ export const SEED_PAGES: Record<string, unknown> = {
   },
 
   news: {
+    gallery: { photos: [IMG.partnership, IMG.campaign] },
     hero: {
       title: 'News and Updates',
       subtitle:

@@ -1,6 +1,7 @@
 // Inner pages of the website. Every word comes from the editable content.
 
 import { Link } from 'react-router-dom'
+import { PhotoGallery } from '../components/Gallery'
 import type {
   AboutContent,
   AmbassadorsContent,
@@ -164,6 +165,7 @@ export function EventsPage() {
   return (
     <>
       <PageHero title={c.hero.title} subtitle={c.hero.subtitle} image={c.hero.image} />
+      <PhotoGallery photos={c.gallery?.photos} />
 
       <section className="bg-ivory py-20">
         <div className="container-x">
@@ -368,6 +370,7 @@ export function AmbassadorsPage() {
   return (
     <>
       <PageHero title={c.hero.title} subtitle={c.hero.subtitle} image={c.hero.image} />
+      <PhotoGallery photos={c.gallery?.photos} />
       <section className="bg-ivory py-20">
         <div className="container-x grid gap-12 lg:grid-cols-2">
           <Reveal>
@@ -464,6 +467,7 @@ export function AwardsPage() {
   return (
     <>
       <PageHero title={c.hero.title} subtitle={c.hero.subtitle} image={c.hero.image} />
+      <PhotoGallery photos={c.gallery?.photos} />
       <section className="bg-ivory py-20">
         <div className="container-x max-w-4xl">
           <Paragraphs items={c.intro.paragraphs} />
@@ -503,6 +507,7 @@ export function MembershipPage() {
   return (
     <>
       <PageHero title={c.hero.title} subtitle={c.hero.subtitle} image={c.hero.image} />
+      <PhotoGallery photos={c.gallery?.photos} />
       <section className="bg-ivory py-20">
         <div className="container-x grid gap-12 lg:grid-cols-2">
           <Reveal>
@@ -541,6 +546,7 @@ export function NewsPage() {
   return (
     <>
       <PageHero title={c.hero.title} subtitle={c.hero.subtitle} image={c.hero.image} />
+      <PhotoGallery photos={c.gallery?.photos} />
       <section className="bg-ivory py-20">
         <div className="container-x">
           <div className="max-w-3xl">

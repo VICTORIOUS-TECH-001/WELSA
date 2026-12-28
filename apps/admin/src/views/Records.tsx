@@ -44,8 +44,8 @@ const PERSON_FIELDS: FieldDef[] = [
   { key: 'title', label: 'Title / office', type: 'text' },
   { key: 'group', label: 'Group', type: 'page', options: GROUPS },
   { key: 'country', label: 'Country (for directors)', type: 'text' },
-  { key: 'flagUrl', label: 'Country flag', type: 'image' },
-  { key: 'photo', label: 'Portrait', type: 'image' },
+  { key: 'flagUrl', label: 'Country flag', type: 'image', hint: 'Shown beside the portrait on the country profile.' },
+  { key: 'photo', label: 'Portrait', type: 'image', hint: 'Individual portrait, shown on the person\'s card.' },
   { key: 'bio', label: 'Short bio (optional)', type: 'textarea', rows: 3 },
   { key: 'email', label: 'Email (optional)', type: 'text' },
   { key: 'order', label: 'Display order', type: 'number' }

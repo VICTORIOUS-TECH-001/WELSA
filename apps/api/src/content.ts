@@ -10,7 +10,19 @@ const VERSION_KEY = 'published_version'
 const MIGRATION_KEY = 'content_migration'
 // Bump when the seed gains pages or the menu changes. Each bump runs once
 // on existing installs: missing pages are added and the menu is replaced.
-const MIGRATION_VERSION = 2
+const MIGRATION_VERSION = 3
+
+function isPlainObject(v: unknown): v is Record<string, unknown> {
+  return typeof v === 'object' && v !== null && !Array.isArray(v)
+}
+
+/** Copies keys that exist in source but not in target. Existing values are kept. */
+function fillMissing(target: Record<string, unknown>, source: Record<string, unknown>): void {
+  for (const [key, value] of Object.entries(source)) {
+    if (!(key in target)) target[key] = value
+    else if (isPlainObject(target[key]) && isPlainObject(value)) fillMissing(target[key] as Record<string, unknown>, value)
+  }
+}
 
 export class ContentRepo {
   constructor(private store: KVStore) {}
@@ -79,6 +91,14 @@ export class ContentRepo {
       if (!(id in draft.pages)) draft.pages[id] = value
     }
     if (done < 2) draft.settings = { ...draft.settings, nav: seed.settings.nav }
+    if (done < 3) {
+      // Add any new fields (such as photo galleries) without touching existing text.
+      fillMissing(draft.pages, seed.pages)
+      for (const person of draft.people ?? []) {
+        const fresh = seed.people.find((p) => p.id === person.id)
+        if (fresh && fresh.flagUrl && !person.flagUrl) person.flagUrl = fresh.flagUrl
+      }
+    }
     await this.saveDraft(draft)
     if (await this.getPublished()) await this.publish()
     await this.store.set(MIGRATION_KEY, String(MIGRATION_VERSION))
