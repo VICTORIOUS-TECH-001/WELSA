@@ -1,0 +1,34 @@
+{
+  // Cloudflare Worker: serves the API (/api, /media) and the built website
+  // and Admin Studio (dist/site) from one deployment.
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "walsa-female-forum",
+  "main": "apps/api/src/worker.ts",
+  "compatibility_date": "2026-01-01",
+  "observability": { "enabled": true },
+
+  "assets": {
+    "directory": "./dist/site",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+
+  // Create with: npx wrangler d1 create walsa-female-forum
+  // then paste the returned database_id below.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "walsa-female-forum",
+      "database_id": "REPLACE_WITH_D1_DATABASE_ID",
+      "migrations_dir": "apps/api/migrations"
+    }
+  ],
+
+  // Create with: npx wrangler r2 bucket create walsa-media
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "walsa-media" }],
+
+  "durable_objects": {
+    "bindings": [{ "name": "HUB", "class_name": "ContentHub" }]
+  },
+  "migrations": [{ "tag": "v1", "new_classes": ["ContentHub"] }]
+}

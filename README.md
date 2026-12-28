@@ -83,11 +83,21 @@ Copy `.env.example` to `.env` and adjust:
 | `VITE_API_URL` | Only when the website/admin are hosted on a different domain from the API. |
 | `VITE_PREVIEW_URL` | Only for the admin dev server when the live preview should load from another origin. |
 
-## Production deployment (Cloudflare + Supabase)
+## Production deployment (Cloudflare)
 
-- **Database:** create a Supabase project, copy the Postgres connection string into `DATABASE_URL`.
-- **Images:** create an R2 bucket, add the `R2_*` variables, and enable public access (set `R2_PUBLIC_BASE_URL`).
-- **Hosting:** run `npm run build`, then deploy the API and `dist/site` to a Node host or a Cloudflare container/VM (the API serves the website, the admin and `/media`). Set `JWT_SECRET`, `DATABASE_URL` and the R2 variables in the host's environment.
+The website, Admin Studio, API and media all run as one Cloudflare Worker (`wrangler.jsonc` at the repository root). Data lives in D1 and images in R2; live updates use a Durable Object.
+
+One-time setup:
+
+1. `npx wrangler login`
+2. `npx wrangler d1 create walsa-female-forum` and paste the `database_id` into `wrangler.jsonc`.
+3. `npx wrangler r2 bucket create walsa-media`
+4. Set secrets: `npx wrangler secret put JWT_SECRET` (required). Optional: `ADMIN_EMAIL`, `ADMIN_PASSWORD` (used only when the admin account is first created), `FIREBASE_PROJECT_ID`.
+
+Deploy (from the repository root): `npm run deploy`. This builds `dist/site` and runs `wrangler deploy`.
+
+Local development: `npm run build`, then `npx wrangler dev`. Put local secrets in `.dev.vars` (ignored by Git).
+
 - Because publishing updates the live data directly, changes reach visitors without redeploying.
 
 ## Content still to be inserted

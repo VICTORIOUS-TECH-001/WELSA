@@ -1,47 +1,15 @@
-// Authentication. JWT tokens, bcrypt password hashing, seeded admin accounts.
+// Authentication. Signed session tokens (HS256 via jose), bcrypt passwords,
+// and role checks for admins, editors and public members.
 
-import fs from 'node:fs'
-import path from 'node:path'
-import crypto from 'node:crypto'
-import jwt from 'jsonwebtoken'
+import * as jose from 'jose'
 import bcrypt from 'bcryptjs'
-import type { NextFunction, Request, Response } from 'express'
-import { Repo, type KVStore } from './db.js'
+import type { Context, MiddlewareHandler } from 'hono'
 import type { User } from '@walsa/shared'
+import { Repo, type KVStore } from './db.js'
+import type { Env } from './env.js'
 
 export interface AuthUser extends User {
   passwordHash: string
-}
-
-export const userRepo = (store: KVStore) => new Repo<AuthUser>(store, 'user:')
-
-let JWT_SECRET: string | null = null
-
-export function getSecret(dataDir: string): string {
-  if (JWT_SECRET) return JWT_SECRET
-  if (process.env.JWT_SECRET && process.env.JWT_SECRET.length > 10) {
-    JWT_SECRET = process.env.JWT_SECRET
-    return JWT_SECRET
-  }
-  const file = path.join(dataDir, '.jwt-secret')
-  try {
-    if (fs.existsSync(file)) {
-      JWT_SECRET = fs.readFileSync(file, 'utf8').trim()
-      if (JWT_SECRET) return JWT_SECRET
-    }
-  } catch {
-    /* ignore */
-  }
-  JWT_SECRET = crypto.randomBytes(48).toString('hex')
-  fs.mkdirSync(dataDir, { recursive: true })
-  fs.writeFileSync(file, JWT_SECRET, { mode: 0o600 })
-  return JWT_SECRET
-}
-
-export function signToken(user: AuthUser, dataDir: string): string {
-  return jwt.sign({ sub: user.id, email: user.email, role: user.role, name: user.name }, getSecret(dataDir), {
-    expiresIn: '30d'
-  })
 }
 
 export interface TokenPayload {
@@ -51,101 +19,101 @@ export interface TokenPayload {
   name: string
 }
 
-/** Sign a token for any account kind (admin/editor users or public members). */
-export function signPayload(payload: TokenPayload, dataDir: string): string {
-  return jwt.sign(payload, getSecret(dataDir), { expiresIn: '30d' })
+export const userRepo = (store: KVStore) => new Repo<AuthUser>(store, 'user:')
+
+function signingKey(env: Env): Uint8Array {
+  const secret = env.JWT_SECRET ?? ''
+  if (secret.length < 16) {
+    throw new Error('Server configuration error: JWT_SECRET is missing. Set it with `wrangler secret put JWT_SECRET`.')
+  }
+  return new TextEncoder().encode(secret)
 }
 
-export function verifyToken(token: string, dataDir: string): { sub: string; email: string; role: string; name: string } | null {
+export function signPayload(payload: TokenPayload, env: Env): Promise<string> {
+  return new jose.SignJWT({ email: payload.email, role: payload.role, name: payload.name })
+    .setProtectedHeader({ alg: 'HS256' })
+    .setSubject(payload.sub)
+    .setIssuedAt()
+    .setExpirationTime('30d')
+    .sign(signingKey(env))
+}
+
+export function signToken(user: AuthUser, env: Env): Promise<string> {
+  return signPayload({ sub: user.id, email: user.email, role: user.role, name: user.name }, env)
+}
+
+export async function verifyToken(token: string, env: Env): Promise<TokenPayload | null> {
   try {
-    const payload = jwt.verify(token, getSecret(dataDir)) as any
-    if (!payload?.sub) return null
-    return payload
+    const { payload } = await jose.jwtVerify(token, signingKey(env), { algorithms: ['HS256'] })
+    if (!payload.sub) return null
+    return {
+      sub: String(payload.sub),
+      email: String(payload.email ?? ''),
+      role: String(payload.role ?? ''),
+      name: String(payload.name ?? '')
+    }
   } catch {
     return null
   }
 }
 
-export function hashPassword(plain: string): string {
-  return bcrypt.hashSync(plain, 10)
+export function hashPassword(plain: string): Promise<string> {
+  return bcrypt.hash(plain, 10)
 }
 
-export function checkPassword(plain: string, hash: string): boolean {
+export async function checkPassword(plain: string, hash: string): Promise<boolean> {
   try {
-    return bcrypt.compareSync(plain, hash)
+    return await bcrypt.compare(plain, hash)
   } catch {
     return false
   }
 }
 
-// ── Express middlewares ─────────────────────────────────────────────────────
-
-declare global {
-  // eslint-disable-next-line @typescript-eslint/no-namespace
-  namespace Express {
-    interface Request {
-      auth?: { sub: string; email: string; role: string; name: string }
-    }
-  }
+export function safeUser(u: AuthUser): User {
+  const { passwordHash: _ph, ...rest } = u
+  return rest
 }
 
-export function extractToken(req: Request): string | null {
-  const header = req.header('authorization')
-  if (header?.toLowerCase().startsWith('bearer ')) return header.slice(7).trim()
-  const alt = req.header('x-preview-token')
-  if (alt) return alt.trim()
-  // Preview iframes cannot set headers, so allow a one-off query token too.
-  const q = req.query?.token
-  if (typeof q === 'string' && q) return q.trim()
-  return null
-}
-
-export function requireAuth(dataDir: string) {
-  return (req: Request, res: Response, next: NextFunction) => {
-    const token = extractToken(req)
-    const payload = token ? verifyToken(token, dataDir) : null
-    if (!payload) {
-      res.status(401).json({ error: 'Authentication required. Please sign in again.' })
-      return
-    }
-    req.auth = payload
-    next()
-  }
-}
-
-export function requireAdmin(dataDir: string) {
-  const auth = requireAuth(dataDir)
-  return (req: Request, res: Response, next: NextFunction) => {
-    auth(req, res, () => {
-      if (req.auth?.role !== 'admin') {
-        res.status(403).json({ error: 'Only administrators can do this.' })
-        return
-      }
-      next()
-    })
-  }
-}
-
-/** Allows only signed-in public members (role "member"). */
-export function requireMember(dataDir: string) {
-  const auth = requireAuth(dataDir)
-  return (req: Request, res: Response, next: NextFunction) => {
-    auth(req, res, () => {
-      if (req.auth?.role !== 'member') {
-        res.status(403).json({ error: 'Please log in to your WALSA account.' })
-        return
-      }
-      next()
-    })
-  }
-}
-
-/** Allows admins and editors only (draft content, Admin Studio). */
 export function isStaff(role: string | undefined): boolean {
   return role === 'admin' || role === 'editor'
 }
 
-export function safeUser(u: AuthUser): User {
-  const { passwordHash: _ph, ...rest } = u
-  return rest
+/** Reads a token from the Authorization header, the preview header, or ?token=. */
+export function extractToken(c: Context): string | null {
+  const header = c.req.header('authorization')
+  if (header?.toLowerCase().startsWith('bearer ')) return header.slice(7).trim()
+  const alt = c.req.header('x-preview-token')
+  if (alt) return alt.trim()
+  // Preview iframes cannot set headers, so allow a one-off query token too.
+  const q = c.req.query('token')
+  if (q) return q.trim()
+  return null
+}
+
+type AppEnv = { Bindings: Env; Variables: { auth: TokenPayload } }
+
+export const requireAuth: MiddlewareHandler<AppEnv> = async (c, next) => {
+  const token = extractToken(c)
+  const payload = token ? await verifyToken(token, c.env) : null
+  if (!payload) return c.json({ error: 'Authentication required. Please sign in again.' }, 401)
+  c.set('auth', payload)
+  await next()
+}
+
+export const requireAdmin: MiddlewareHandler<AppEnv> = async (c, next) => {
+  const token = extractToken(c)
+  const payload = token ? await verifyToken(token, c.env) : null
+  if (!payload) return c.json({ error: 'Authentication required. Please sign in again.' }, 401)
+  if (payload.role !== 'admin') return c.json({ error: 'Only administrators can do this.' }, 403)
+  c.set('auth', payload)
+  await next()
+}
+
+export const requireMember: MiddlewareHandler<AppEnv> = async (c, next) => {
+  const token = extractToken(c)
+  const payload = token ? await verifyToken(token, c.env) : null
+  if (!payload) return c.json({ error: 'Authentication required. Please sign in again.' }, 401)
+  if (payload.role !== 'member') return c.json({ error: 'Please log in to your WALSA account.' }, 403)
+  c.set('auth', payload)
+  await next()
 }
