@@ -60,7 +60,7 @@ export function Layout({ settings }: LayoutProps) {
         <div className="container-x flex h-20 items-center justify-between gap-4">
           <Link to="/" className="flex items-center gap-3" aria-label={settings.siteName}>
             {settings.logoUrl ? (
-              <img src={settings.logoUrl} alt="" className="h-11 w-11 shrink-0 object-contain" />
+              <img src={settings.logoUrl} alt="" className="h-12 w-auto max-w-[220px] shrink-0 object-contain" />
             ) : (
               <span className="grid h-11 w-11 place-items-center rounded-full bg-navy-900 text-white">
                 <Icon name="scale" size={22} />
@@ -118,7 +118,7 @@ export function Layout({ settings }: LayoutProps) {
           <div>
             <div className="flex items-center gap-3">
               {settings.logoUrl ? (
-                <img src={settings.logoUrl} alt="" className="h-10 w-10 object-contain" />
+                <img src={settings.logoUrl} alt="" className="h-12 w-auto max-w-[200px] object-contain" />
               ) : (
                 <span className="grid h-10 w-10 place-items-center rounded-full bg-navy-100 text-navy-600">
                   <Icon name="scale" size={20} />
